@@ -56,6 +56,62 @@ class SessionHistoryTest {
 	}
 
 	@Test
+	void shouldMeasureEveryYearWithoutDeposits() throws AccountActionException {
+		Account account = accountWithPosition();
+		account.updateLastKnown(prices(55, 20201230)); // 1050
+		account.updateLastKnown(prices(44, 20201231)); // 940
+
+		account.addCash(1000);
+		account.updateLastKnown(prices(60, 20210104)); // 2100: +160 on 1940 invested
+
+		List<SessionHistory.PeriodResult> years = account.getAccountHistory().getSessions().periodResults(CalendarPeriod.YEAR);
+		assertEquals(List.of(new Time(20200101), new Time(20210101)), starts(years));
+		assertEquals(List.of(new Time(20210101), new Time(20220101)), ends(years));
+		assertArrayEquals(new double[]{-6, 100 * (2100.0 / 1940 - 1)},
+				years.stream().mapToDouble(SessionHistory.PeriodResult::returnPercent).toArray(), DELTA);
+		assertArrayEquals(new double[]{-60, 160},
+				years.stream().mapToDouble(SessionHistory.PeriodResult::profit).toArray(), DELTA);
+	}
+
+	@Test
+	void shouldStartWeeksOnMonday() throws AccountActionException {
+		Account account = accountWithPosition();
+		account.updateLastKnown(prices(55, 20201230)); // 1050
+		account.updateLastKnown(prices(44, 20201231)); // 940
+		account.updateLastKnown(prices(47, 20210104)); // 970
+
+		List<SessionHistory.PeriodResult> weeks = account.getAccountHistory().getSessions().periodResults(CalendarPeriod.WEEK);
+
+		assertEquals(List.of(new Time(20201228), new Time(20210104)), starts(weeks));
+		assertEquals(List.of(new Time(20210104), new Time(20210111)), ends(weeks));
+		assertArrayEquals(new double[]{-60, 30},
+				weeks.stream().mapToDouble(SessionHistory.PeriodResult::profit).toArray(), DELTA);
+	}
+
+	@Test
+	void shouldSplitSessionsIntoQuartersAndMonths() throws AccountActionException {
+		Account account = accountWithPosition();
+		account.updateLastKnown(prices(55, 20210215));
+		account.updateLastKnown(prices(44, 20210331));
+		account.updateLastKnown(prices(47, 20210510));
+
+		SessionHistory sessions = account.getAccountHistory().getSessions();
+
+		assertEquals(List.of(new Time(20210101), new Time(20210401)), starts(sessions.periodResults(CalendarPeriod.QUARTER)));
+		assertEquals(List.of(new Time(20210401), new Time(20210701)), ends(sessions.periodResults(CalendarPeriod.QUARTER)));
+		assertEquals(List.of(new Time(20210201), new Time(20210301), new Time(20210501)),
+				starts(sessions.periodResults(CalendarPeriod.MONTH)));
+	}
+
+	private static List<Time> starts(List<SessionHistory.PeriodResult> periods) {
+		return periods.stream().map(SessionHistory.PeriodResult::start).toList();
+	}
+
+	private static List<Time> ends(List<SessionHistory.PeriodResult> periods) {
+		return periods.stream().map(SessionHistory.PeriodResult::end).toList();
+	}
+
+	@Test
 	void shouldCountDepositAtStartOfNextSession() throws AccountActionException {
 		Account account = accountWithPosition();
 		account.updateLastKnown(prices(50, 1)); // 1000

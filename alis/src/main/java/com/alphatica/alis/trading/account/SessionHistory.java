@@ -2,6 +2,7 @@ package com.alphatica.alis.trading.account;
 
 import com.alphatica.alis.data.time.Time;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -212,6 +213,29 @@ public final class SessionHistory {
 			growth *= 1 + returns[i];
 		}
 		return (growth - 1) * 100;
+	}
+
+	public List<PeriodResult> periodResults(CalendarPeriod period) {
+		double[] returns = returns();
+		double[] start = startValues();
+		List<PeriodResult> result = new ArrayList<>();
+		int i = 0;
+		while (i < returns.length) {
+			LocalDate periodStart = period.start(times.get(i).toLocalDate());
+			Time next = Time.of(period.next(periodStart));
+			double growth = 1;
+			double profit = 0;
+			while (i < returns.length && times.get(i).isBefore(next)) {
+				growth *= 1 + returns[i];
+				profit += nav[i] - start[i];
+				i++;
+			}
+			result.add(new PeriodResult(Time.of(periodStart), next, (growth - 1) * 100, profit));
+		}
+		return result;
+	}
+
+	public record PeriodResult(Time start, Time end, double returnPercent, double profit) {
 	}
 
 	record SessionState(double drawdown, double downside, int positions) {

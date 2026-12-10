@@ -1,8 +1,8 @@
-import { createEffect, createSignal, For, onCleanup, onMount, Show } from 'solid-js';
+import { createEffect, createSignal, For, type JSX, onCleanup, onMount, Show } from 'solid-js';
 import uPlot from 'uplot';
 import 'uplot/dist/uPlot.min.css';
 import { numberFormat } from '../format';
-import { type Equity, formatStat, type Stat } from '../state';
+import { type CalendarPeriod, type Equity, formatStat, type PeriodBar, type Stat } from '../state';
 import { showError } from '../toasts';
 import { ChartGroup } from './chartGroup';
 import { openContextMenu } from './ContextMenu';
@@ -147,7 +147,7 @@ const TICK_SPACE = 15;
 const CURSOR_LABEL_GAP = 4;
 
 /** Names and colors of the lines, drawn in the plot's top left corner, so they are also in the copied image. */
-function legend(items: { label: string; color: string }[]): uPlot.Plugin {
+function legend(items: { label: string; color: string; dash?: number[] }[]): uPlot.Plugin {
   return {
     hooks: {
       draw: (u) => {
@@ -176,6 +176,7 @@ function legend(items: { label: string; color: string }[]): uPlot.Plugin {
         items.forEach((item, i) => {
           context.strokeStyle = item.color;
           context.lineWidth = 2 * ratio;
+          context.setLineDash((item.dash ?? []).map((d) => d * ratio));
           context.beginPath();
           context.moveTo(x, middle);
           context.lineTo(x + swatch, middle);
@@ -525,12 +526,32 @@ export function EquityChart(props: {
       <For each={PANELS}>
         {(panel) => (
           <Show when={isOpen(panel)}>
-            <PanelChart panel={panel} equity={props.equity} group={group} fileName={props.fileName} />
+            <SubChart
+              group={group}
+              equity={props.equity}
+              fileName={`${props.fileName}-${panel.id}.png`}
+              plot={(width, height) => {
+                const values = panel.values(props.equity);
+                return [panelOptions(width, height, panel, values, group), [props.equity.times.map(toSeconds), values]];
+              }}
+            />
           </Show>
         )}
       </For>
+      <Show when={isOpen(PERIOD_BARS)}>
+        <SubChart
+          group={group}
+          equity={props.equity}
+          fileName={`${props.fileName}-${periodLabel().toLowerCase()}-${props.mode}.png`}
+          plot={(width, height) => periodPlot(width, height, props.equity, props.mode, group)}
+        >
+          <div class="chart-panel-switch">
+            <Segmented label="Period" options={PERIODS} value={period()} onChange={setPeriod} />
+          </div>
+        </SubChart>
+      </Show>
       <div class="chart-panel-toggles" role="group" aria-label="More charts">
-        <For each={PANELS}>
+        <For each={TOGGLES}>
           {(panel) => (
             <button
               type="button"
@@ -614,11 +635,34 @@ const PANELS: Panel[] = [
   },
 ];
 
+type PanelToggle = { id: string; label: string; title: string };
+
+const PERIODS: SegmentedOption<CalendarPeriod>[] = [
+  { value: 'YEAR', label: 'Annual', title: 'Profit of every calendar year' },
+  { value: 'QUARTER', label: 'Quarterly', title: 'Profit of every calendar quarter' },
+  { value: 'MONTH', label: 'Monthly', title: 'Profit of every calendar month' },
+  { value: 'WEEK', label: 'Weekly', title: 'Profit of every week, Monday to Sunday' },
+];
+
+const [period, setPeriod] = createSignal<CalendarPeriod>('YEAR');
+
+const periodLabel = () => PERIODS.find((option) => option.value === period())!.label;
+
+const PERIOD_BARS: PanelToggle = {
+  id: 'periods',
+  get label() {
+    return periodLabel();
+  },
+  title: 'Profit of every year, quarter, month or week, with the median and the mean of all of them',
+};
+
+const TOGGLES: PanelToggle[] = [...PANELS, PERIOD_BARS];
+
 const [openPanels, setOpenPanels] = createSignal<string[]>([]);
 
-const isOpen = (panel: Panel) => openPanels().includes(panel.id);
+const isOpen = (panel: PanelToggle) => openPanels().includes(panel.id);
 
-const toggle = (panel: Panel) =>
+const toggle = (panel: PanelToggle) =>
   setOpenPanels((open) => (open.includes(panel.id) ? open.filter((id) => id !== panel.id) : [...open, panel.id]));
 
 function panelOptions(width: number, height: number, panel: Panel, values: number[], group: ChartGroup): uPlot.Options {
@@ -661,7 +705,13 @@ function panelOptions(width: number, height: number, panel: Panel, values: numbe
   };
 }
 
-function PanelChart(props: { panel: Panel; equity: Equity; group: ChartGroup; fileName: string }) {
+function SubChart(props: {
+  group: ChartGroup;
+  equity: Equity;
+  fileName: string;
+  plot: (width: number, height: number) => [uPlot.Options, uPlot.AlignedData];
+  children?: JSX.Element;
+}) {
   let container!: HTMLDivElement;
   let plot: uPlot | undefined;
 
@@ -675,14 +725,10 @@ function PanelChart(props: { panel: Panel; equity: Equity; group: ChartGroup; fi
 
   onMount(() => {
     createEffect(() => {
-      const values = props.panel.values(props.equity);
       props.group.use(props.equity);
+      const [options, data] = props.plot(container.clientWidth, container.clientHeight);
       destroyPlot();
-      plot = new uPlot(
-        panelOptions(container.clientWidth, container.clientHeight, props.panel, values, props.group),
-        [props.equity.times.map(toSeconds), values],
-        container,
-      );
+      plot = new uPlot(options, data, container);
       props.group.add(plot);
     });
     const resize = new ResizeObserver(() => plot?.setSize({ width: container.clientWidth, height: container.clientHeight }));
@@ -698,14 +744,154 @@ function PanelChart(props: { panel: Panel; equity: Equity; group: ChartGroup; fi
     if (!u) {
       return;
     }
-    const fileName = `${props.fileName}-${props.panel.id}.png`;
+    const fileName = props.fileName;
     openContextMenu(event, [
       { label: 'Copy image', run: () => copyImage(u, []) },
       { label: 'Save image…', run: () => saveImage(u, [], fileName) },
     ]);
   };
 
-  return <div ref={container} class="chart-panel" onContextMenu={showMenu} />;
+  return (
+    <div ref={container} class="chart-panel" onContextMenu={showMenu}>
+      {props.children}
+    </div>
+  );
+}
+
+type StatLine = { label: string; value: number; color: string };
+
+const BAR_GAP = 0.05;
+const STAT_DASH = [6, 4];
+
+function median(values: number[]) {
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+type Bar = { start: number; end: number; value: number };
+
+function periodBars(bars: Bar[], lines: StatLine[], first: number, last: number): uPlot.Plugin {
+  return {
+    hooks: {
+      drawAxes: (u) => {
+        const ratio = uPlot.pxRatio;
+        const context = u.ctx;
+        const { left, top, width, height } = u.bbox;
+        const x = (seconds: number) => u.valToPos(seconds, 'x', true);
+        const y = (value: number) => Math.round(u.valToPos(value, 'y', true));
+        const zero = y(0);
+        const profit = color('--profit');
+        const loss = color('--loss');
+        context.save();
+        context.beginPath();
+        context.rect(left, top, width, height);
+        context.clip();
+        for (const { start: barStart, end: barEnd, value } of bars) {
+          const start = x(Math.max(barStart, first));
+          const end = x(Math.min(barEnd, last));
+          const inset = (end - start) * BAR_GAP;
+          let barLeft = start + inset;
+          let barRight = end - inset;
+          if (barRight - barLeft < ratio) {
+            const middle = (barLeft + barRight) / 2;
+            barLeft = middle - ratio / 2;
+            barRight = middle + ratio / 2;
+          }
+          const barTop = y(value);
+          context.fillStyle = `${value >= 0 ? profit : loss}bf`;
+          context.fillRect(barLeft, Math.min(barTop, zero), barRight - barLeft, Math.abs(barTop - zero));
+        }
+        context.lineWidth = ratio;
+        context.strokeStyle = color('--border-strong');
+        context.beginPath();
+        context.moveTo(left, zero + 0.5);
+        context.lineTo(left + width, zero + 0.5);
+        context.stroke();
+        context.lineWidth = 1.5 * ratio;
+        context.setLineDash(STAT_DASH.map((d) => d * ratio));
+        for (const line of lines) {
+          const lineTop = y(line.value) + 0.5;
+          context.strokeStyle = line.color;
+          context.beginPath();
+          context.moveTo(left, lineTop);
+          context.lineTo(left + width, lineTop);
+          context.stroke();
+        }
+        context.restore();
+      },
+    },
+  };
+}
+
+function periodPlot(
+  width: number,
+  height: number,
+  equity: Equity,
+  mode: EquityMode,
+  group: ChartGroup,
+): [uPlot.Options, uPlot.AlignedData] {
+  const label = periodLabel();
+  const bars: Bar[] = equity.periods[period()].map((result: PeriodBar) => ({
+    start: toSeconds(result.start),
+    end: toSeconds(result.end),
+    value: mode === 'nav' ? result.profit : result.returnPercent,
+  }));
+  const times = equity.times.map(toSeconds);
+  let bar = 0;
+  const values = times.map((time) => {
+    while (time >= bars[bar].end) {
+      bar++;
+    }
+    return bars[bar].value;
+  });
+  const format = mode === 'nav' ? (v: number) => formatNav.format(v) : percent.format;
+  const formatCursor = mode === 'nav' ? format : percent.formatCursor;
+  const lines: StatLine[] =
+    bars.length === 0
+      ? []
+      : [
+          { label: 'Median', value: median(bars.map((b) => b.value)), color: color('--accent') },
+          {
+            label: 'Mean',
+            value: bars.reduce((sum, b) => sum + b.value, 0) / bars.length,
+            color: color('--series-2'),
+          },
+        ];
+  const muted = color('--text-muted');
+  const grid = { stroke: color('--border'), width: 1 };
+  const axisFont = `11px ${color('--font-ui')}`;
+  const axis = { stroke: muted, grid, ticks: grid, font: axisFont };
+  const cursorLabelSpace = CURSOR_LABEL_GAP + widestCursorLabel([values], formatCursor);
+  const range = (_: uPlot, min: number | null, max: number | null): [number, number] => {
+    const low = Math.min(0, min ?? 0, ...lines.map((line) => line.value));
+    const high = Math.max(0, max ?? 0, ...lines.map((line) => line.value));
+    const margin = 0.05 * (high - low || 1);
+    return [low < 0 ? low - margin : 0, high > 0 || low === 0 ? high + margin : 0];
+  };
+  const options: uPlot.Options = {
+    width,
+    height,
+    tzDate: (seconds) => uPlot.tzDate(new Date(seconds * 1000), 'Etc/UTC'),
+    legend: { show: false },
+    cursor: { ...cursor(group, 1), points: { show: false } },
+    hooks: zoomHooks(group),
+    plugins: [
+      periodBars(bars, lines, times[0], times[times.length - 1]),
+      cursorLabels(formatCursor, 1, undefined, false),
+      legend([
+        { label, color: color('--profit') },
+        ...lines.map((line) => ({ label: `${line.label} ${formatCursor(line.value)}`, color: line.color, dash: STAT_DASH })),
+      ]),
+    ],
+    scales: { x: { time: true }, y: { range } },
+    axes: [
+      { ...axis, ticks: { show: false }, size: 4, values: (_, ticks) => ticks.map(() => '') },
+      { ...axis, size: valueAxisSize(group, cursorLabelSpace, axisFont), values: (_, ticks) => ticks.map(format) },
+    ],
+    series: [{}, { label, paths: () => null, points: { show: false } }],
+  };
+  return [options, [times, values]];
 }
 
 const EQUITY_MODES: SegmentedOption<EquityMode>[] = [

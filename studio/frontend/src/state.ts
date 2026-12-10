@@ -36,7 +36,12 @@ export type Equity = {
   downsideDrawdownPercent: number[];
   /** Open positions: markets held. */
   positionCount: number[];
+  periods: Record<CalendarPeriod, PeriodBar[]>;
 };
+
+export type CalendarPeriod = 'YEAR' | 'QUARTER' | 'MONTH' | 'WEEK';
+
+export type PeriodBar = { start: number; end: number; returnPercent: number; profit: number };
 
 export type PortfolioData = {
   /** Tiles under the equity chart: the account now. */

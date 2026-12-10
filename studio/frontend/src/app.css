@@ -1053,10 +1053,24 @@ h2 {
 }
 
 .chart-panel {
+	position: relative;
 	flex: 1 1 0;
 	min-height: 90px;
 	max-height: 160px;
 	overflow: hidden;
+}
+
+.chart-panel-switch {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	z-index: 2;
+}
+
+.chart-panel-switch .segmented button {
+	height: 22px;
+	padding: 0 var(--space-2);
+	font-size: var(--text-xs);
 }
 
 .equity-chart > .chart-panel {
