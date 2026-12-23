@@ -3,6 +3,8 @@ package com.alphatica.alis.studio.web;
 import io.javalin.config.RoutesConfig;
 import io.javalin.http.Context;
 
+import java.util.function.BiFunction;
+
 /**
  * Endpoint returning a table in pages: {@code GET path?offset=0&limit=200}, optionally sorted by a column
  * ({@code &sort=2&descending=true}). The GUI asks for the pages that scroll into view (pagedSource in the GUI's
@@ -19,7 +21,11 @@ public final class TableRoutes {
 	 * @param table computed once per state change, so every page request is cheap
 	 */
 	public static void paged(RoutesConfig routes, String path, StateCache<Table> table) {
-		routes.get(path, ctx -> ctx.json(sorted(ctx, table.get()).page(intParam(ctx, "offset", 0), Math.min(MAX_LIMIT,
+		paged(routes, path, table, (ctx, whole) -> whole);
+	}
+
+	public static void paged(RoutesConfig routes, String path, StateCache<Table> table, BiFunction<Context, Table, Table> filter) {
+		routes.get(path, ctx -> ctx.json(sorted(ctx, filter.apply(ctx, table.get())).page(intParam(ctx, "offset", 0), Math.min(MAX_LIMIT,
 				intParam(ctx, "limit", DEFAULT_LIMIT)))));
 	}
 

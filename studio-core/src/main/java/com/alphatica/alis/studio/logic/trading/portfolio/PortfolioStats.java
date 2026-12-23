@@ -73,7 +73,7 @@ public record PortfolioStats(List<Stat> summary, List<Stat> details) {
 		}
 		double weighted = 0;
 		for (MarketName name : account.getPositions().keySet()) {
-			Market market = marketData.getMarket(name);
+			Market market = marketData.getMarket(name, times.getLast());
 			double beta = market == null ? Double.NaN : MarketBeta.of(market, benchmark, times.getLast());
 			weighted += account.getPositionValue(name) * (Double.isNaN(beta) ? NEW_MARKET_BETA : beta);
 		}

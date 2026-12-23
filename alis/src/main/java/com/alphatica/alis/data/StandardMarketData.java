@@ -3,9 +3,9 @@ package com.alphatica.alis.data;
 import com.alphatica.alis.data.market.Delisting;
 import com.alphatica.alis.data.market.Delistings;
 import com.alphatica.alis.data.market.Market;
-import com.alphatica.alis.data.market.MarketCursor;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
+import com.alphatica.alis.data.market.MarketSegments;
 import com.alphatica.alis.data.market.SnapshotCursor;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
@@ -13,9 +13,7 @@ import com.alphatica.alis.data.time.TimeMarketDataSet;
 import com.alphatica.alis.data.time.TimeMarketDataSetCache;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.NavigableMap;
@@ -23,7 +21,7 @@ import java.util.Set;
 import java.util.function.Predicate;
 
 public class StandardMarketData implements MarketData {
-	private final Map<MarketName, Market> markets;
+	private final Map<MarketName, List<Market>> markets;
 	private final TimeMarketDataSetCache snapshotCache;
 	private List<Time> times;
 	private Delistings delistings;
@@ -38,20 +36,32 @@ public class StandardMarketData implements MarketData {
 	}
 
 	public void addMarkets(Map<MarketName, Market> newMarkets) {
-		markets.putAll(newMarkets);
-		Set<Time> timeHashSet = new HashSet<>();
-		for (Market stock : markets.values()) {
-			timeHashSet.addAll(stock.getTimes());
+		newMarkets.forEach((name, market) -> markets.put(name, List.of(market)));
+		refresh();
+	}
+
+	public void addSegments(List<Market> segments) {
+		Map<MarketName, List<Market>> grouped = new HashMap<>();
+		for (Market segment : segments) {
+			grouped.computeIfAbsent(segment.getName(), name -> new ArrayList<>(markets.getOrDefault(name, List.of())))
+					.add(segment);
 		}
-		this.times = timeHashSet.stream().sorted().toList();
-		List<Market> sorted = markets.values().stream().sorted(Comparator.comparing(Market::getName)).toList();
-		Map<MarketName, Integer> namePositions = HashMap.newHashMap(sorted.size());
-		for (int i = 0; i < sorted.size(); i++) {
-			namePositions.put(sorted.get(i).getName(), i);
+		Map<MarketName, List<Market>> sorted = HashMap.newHashMap(grouped.size());
+		grouped.forEach((name, all) -> sorted.put(name, MarketSegments.sorted(all)));
+		markets.putAll(sorted);
+		refresh();
+	}
+
+	public int removeMarkets(Set<MarketName> marketsToRemove) {
+		int countRemoved = 0;
+		for (MarketName marketName : marketsToRemove) {
+			var removed = markets.remove(marketName);
+			if (removed != null) {
+				countRemoved++;
+			}
 		}
-		this.ordering = new Ordering(sorted, namePositions);
-		this.delistings = new Delistings(delistings.all(), times);
-		snapshotCache.clear();
+		refresh();
+		return countRemoved;
 	}
 
 	public void setDelistings(List<Delisting> newDelistings) {
@@ -65,12 +75,19 @@ public class StandardMarketData implements MarketData {
 
 	@Override
 	public Market getMarket(MarketName marketName) {
-		return markets.get(marketName);
+		List<Market> segments = markets.get(marketName);
+		return segments == null ? null : segments.getLast();
+	}
+
+	@Override
+	public Market getMarket(MarketName marketName, Time time) {
+		List<Market> segments = markets.get(marketName);
+		return segments == null ? null : MarketSegments.quotedAt(segments, time);
 	}
 
 	@Override
 	public List<Market> listMarkets(Predicate<Market> filter) {
-		return markets.values().stream().filter(filter).map(Market.class::cast).toList();
+		return markets.values().stream().flatMap(List::stream).filter(filter).toList();
 	}
 
 	@Override
@@ -91,9 +108,10 @@ public class StandardMarketData implements MarketData {
 	@Override
 	public TimeMarketDataSet snapshotAt(Time time) {
 		Ordering current = ordering;
-		TimeMarketData[] data = new TimeMarketData[current.markets().size()];
+		TimeMarketData[] data = new TimeMarketData[current.segments().size()];
 		for (int i = 0; i < data.length; i++) {
-			data[i] = current.markets().get(i).getAtOrPrevious(time);
+			Market market = MarketSegments.quotedAt(current.segments().get(i), time);
+			data[i] = market == null ? null : market.getAtOrPrevious(time);
 		}
 		return new TimeMarketDataSet(current.positions(), data, time);
 	}
@@ -106,17 +124,28 @@ public class StandardMarketData implements MarketData {
 	@Override
 	public SnapshotCursor snapshotCursor() {
 		Ordering current = ordering;
-		Map<MarketName, Integer> currentPositions = current.positions();
-		MarketCursor[] cursors = current.markets().stream().map(Market::cursor).toArray(MarketCursor[]::new);
-		return time -> {
-			TimeMarketData[] data = new TimeMarketData[cursors.length];
-			for (int i = 0; i < data.length; i++) {
-				data[i] = cursors[i].atOrPrevious(time);
-			}
-			return new TimeMarketDataSet(currentPositions, data, time);
-		};
+		return MarketSegments.snapshotCursor(current.segments(), current.positions());
 	}
 
-	private record Ordering(List<Market> markets, Map<MarketName, Integer> positions) {
+	private void refresh() {
+		this.times = markets.values().stream().flatMap(List::stream).flatMap(segment -> segment.getTimes().stream())
+				.distinct().sorted().toList();
+		this.ordering = buildOrdering();
+		this.delistings = new Delistings(delistings.all(), times);
+		snapshotCache.clear();
+	}
+
+	private Ordering buildOrdering() {
+		List<MarketName> names = markets.keySet().stream().sorted().toList();
+		List<List<Market>> segments = new ArrayList<>(names.size());
+		Map<MarketName, Integer> namePositions = HashMap.newHashMap(names.size());
+		for (int i = 0; i < names.size(); i++) {
+			segments.add(markets.get(names.get(i)));
+			namePositions.put(names.get(i), i);
+		}
+		return new Ordering(segments, namePositions);
+	}
+
+	private record Ordering(List<List<Market>> segments, Map<MarketName, Integer> positions) {
 	}
 }

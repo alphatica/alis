@@ -14,6 +14,7 @@ import java.util.ArrayList;
 import java.util.BitSet;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -44,11 +45,8 @@ public record HeldStocks(double[] versusBenchmark, double[] sizeEffect) {
 		double[] startValues = history.startValues();
 		int count = sessions.size();
 		DailyChanges changes = new DailyChanges(count);
-		for (Map.Entry<MarketName, Held> entry : held(account, marketData, sessions).entrySet()) {
-			Market market = marketData.getMarket(entry.getKey());
-			if (market != null) {
-				entry.getValue().addChanges(market, sessions, startValues, changes);
-			}
+		for (Map<Market, Held> segments : held(account, marketData, sessions).values()) {
+			segments.forEach((market, held) -> held.addChanges(market, sessions, startValues, changes));
 		}
 		double[] benchmarkOpens = opens(benchmark, sessions, 0, count - 1, null);
 		double[] versusBenchmark = new double[count];
@@ -68,13 +66,18 @@ public record HeldStocks(double[] versusBenchmark, double[] sizeEffect) {
 		return Double.isFinite(logChange) ? logChange * 100 : 0;
 	}
 
-	private static Map<MarketName, Held> held(Account account, MarketData marketData, List<Time> sessions) {
-		Map<MarketName, Held> result = new HashMap<>();
+	private static Map<MarketName, Map<Market, Held>> held(Account account, MarketData marketData, List<Time> sessions) {
+		Map<MarketName, Map<Market, Held>> result = new HashMap<>();
 		int last = sessions.size() - 1;
 		for (PositionPricesRecord lot : account.getAllPricesRecords()) {
-			if (lot.quantity() > 0) {
+			Market market = marketData.getMarket(lot.marketName(), lot.entryTime());
+			if (market == null) {
+				market = marketData.getMarket(lot.marketName());
+			}
+			if (lot.quantity() > 0 && market != null) {
 				Delisting delisting = lot.exitTime() == null ? null : delisting(lot, marketData);
-				result.computeIfAbsent(lot.marketName(), ignored -> new Held()).add(lot, delisting, sessions, last);
+				result.computeIfAbsent(lot.marketName(), ignored -> new LinkedHashMap<>())
+						.computeIfAbsent(market, ignored -> new Held()).add(lot, delisting, sessions, last);
 			}
 		}
 		return result;

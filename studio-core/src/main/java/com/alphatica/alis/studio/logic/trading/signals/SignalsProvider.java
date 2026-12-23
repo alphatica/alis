@@ -59,7 +59,7 @@ public final class SignalsProvider {
 			TimeMarketDataSet data = snapshots.at(time);
 			performActionsForTime(time, accountActions, account);
 			account.updateLastKnown(data);
-			List<Order> orders = strategy.afterClose(data, account);
+			List<Order> orders = new ArrayList<>(strategy.afterClose(data, account));
 			Collections.sort(orders);
 			for (Order order : orders) {
 				rows.add(new Object[]{time.time(), order.market().name(), order.direction().toString(), order.priority(),

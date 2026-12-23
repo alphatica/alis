@@ -1,0 +1,314 @@
+date,ticker,price
+20050113,efl,0.00 # brak danych: przejęcie przez Credit Agricole (umowa po 230 zł nie zgadza się z kursem 53,00 zł), ceny wykupu nie znaleziono https://www.bankier.pl/wiadomosc/Credit-Agricole-zaplaci-za-akcje-EFL-maksymalnie-230-zl-148243.html
+20050316,pozmeat,0.00 # brak danych
+20050426,polfkutno,0.00 # brak danych: przejęcie przez IVAX (2004-2005), ceny wykupu nie znaleziono https://www.pharmadeals.net/journal/pharmadealsreview/details/804
+20050627,pekabex,0.00 # brak danych
+20050713,dbpbc,0.00 # brak danych
+20050801,tonsil,0.00 # brak danych: Tonsil w likwidacji, przyczyny wykluczenia (2005) nie potwierdzono https://rejestr.io/krs/21598/tonsil
+20050831,polifarbc,0.00 # brak danych
+20051205,bick,0.00 # brak danych
+20051215,poligr,0.00 # brak danych
+20051222,oborniki,0.00 # brak danych
+20060127,ivaxcorp,81.06 # przejęcie IVAX przez Teva (26.01.2006), 26,00 USD gotówką za akcję (alternatywa 0,8471 ADR Teva), USDPLN 3,1178 z 26.01.2006 wyliczony z danych stooq WIG20 przez WIG20USD https://ir.tevapharm.com/news-and-events/press-releases/press-release-details/2006/Teva-Completes-Acquisition-of-Ivax/default.aspx
+20060320,orfe,0.00 # brak danych: wezwanie OPG Groep (VII 2005) i zniesienie dematerializacji (2006), ceny nie znaleziono https://www.bankier.pl/wiadomosc/ORFE-Projekt-uchwaly-Nadzwyczajnego-Walnego-Zgromadzenia-ORFE-S-A-1394319.html
+20060502,fortwro,0.00 # brak danych
+20060529,warta,0.00 # brak danych: wezwanie KBC (7.03.2006) i zniesienie dematerializacji, ceny nie znaleziono https://www.bankier.pl/wiadomosc/WARTA-Projekt-uchwaly-NWZA-Spolki-1423994.html
+20060818,sokolow,0.00 # brak danych: wycofanie Sokołowa (VIII 2006, Saturn Nordic Holding), ceny wykupu nie znaleziono https://www.3tres3.com/en/company_news/danish-crown-assumes-sole-ownership-of-sokolow-s-a_8334/
+20060914,wolczanka,69.38 # połączenie z Vistula (31.08.2006): 1,25 akcji Vistula za 1 akcję Wólczanka (emisja serii D, wg zestawienia emisji), zamknięcie VISTULA 55,50 zł 30.08.2006 https://www.parkiet.com/firmy/83271-vrg
+20060925,milmet,0.00 # brak danych: przyczyny wycofania (IX 2006) ani ceny nie znaleziono https://www.bankier.pl/wiadomosc/Przymusowy-wykup-Sposob-na-wyciskanie-duzego-akcjonariusza-1436640.html
+20061023,jelfa,0.00 # brak danych: wezwanie Sanitas (2006), połączenie z Sanitas Polska, ceny wykupu nie znaleziono https://www.bankier.pl/wiadomosc/JELFA-Polaczenie-z-Sanitas-Polska-Sp-z-o-o-1488329.html
+20061106,grupaonet,0.00 # brak danych: przymusowy wykup TVN (X 2006) po najwyższej cenie zapłaconej w 12 miesiącach, kwoty nie znaleziono https://www.bankier.pl/wiadomosc/GRUPAONET-Informacja-o-stanie-posiadania-akcji-Spolki-przez-jej-akcjonariuszy-1500889.html
+20070126,ekodrob,0.00 # brak danych: przymusowy wykup Animex (rozliczony 21.09.2006), ceny wykupu nie znaleziono https://www.bankier.pl/wiadomosc/EKODROB-Zmiana-w-udziale-w-glosach-na-walnym-zgromadzeniu-1485479.html
+20070330,bchem,47.04 # BorsodChem, wezwanie Permira po 3000 HUF (2006), przymusowy wykup 2007, 3000 HUF x 0,01568 PLN (tabela NBP z 26.03.2007, kurs od użytkownika) https://www.patria.cz/zpravodajstvi/899221/borsodchem-permira-announces-public-bid-of-huf-3000-per-bc-share.html
+20070420,zrew,0.00 # brak danych: przyczyny wycofania (2007) ani ceny nie znaleziono https://www.bankier.pl/static/att/emitent/2007-03/List_Prezesa_Zarzadu_200703220000045442.PDF
+20070525,polmoslbn,0.00 # brak danych: wezwanie Shot Acquisitions i Jabłonna (XII 2006-I 2007), przymusowy wykup ogłoszony 15.02.2007, ceny nie znaleziono https://www.bankier.pl/wiadomosc/POLMOSLBN-Zawiadomienie-o-nabyciu-znacznego-pakietu-akcji-1555493.html
+20070615,rmffm,144.80 # wezwanie Bauer Media Invest na akcje Broker FM po 144,80 zł (rozliczone 20.02.2007), Bauer 100 proc. akcji od III 2007 https://www.bankier.pl/wiadomosc/RMFFM-Informacje-przekazane-w-trybie-art-70-pkt-1-Ustawy-o-ofercie-1563730.html
+20070618,emax,98.40 # połączenie z ComputerLand (Sygnity, 2007): 1,2 akcji ComputerLand za 1 akcję zwykłą Emax (wg zestawienia emisji serii X), zamknięcie SYGNITY 82,00 zł 29.05.2007 https://www.bankier.pl/gielda/notowania/akcje/SYGNITY/akcjonariat
+20070706,unimil,5.90 # przymusowy wykup Ansell Healthcare Europe po 5,90 zł (IV 2007), wykluczenie od 6.07.2007 https://www.money.pl/wiadomosci/unimil.html
+20070718,spin,0.00 # brak danych: połączenie Spin z ABG (2007), parytetu wymiany nie znaleziono https://www.bankier.pl/wiadomosc/ABG-Ster-Projekt-przejmie-Spin-1438889.html
+20070809,provimrol,0.00 # brak danych: wezwanie Nutrilux (2007) i przymusowy wykup, wykluczenie 9.08.2007, ceny nie znaleziono https://www.bankier.pl/wiadomosc/PROVIMI-ROLIMPEX-Wykluczenie-z-obrotu-gieldowego-akcji-Spolki-Provimi-Rolimpex-S-A-1623266.html
+20070831,polmosbia,103.00 # wezwanie CEDC po 103 zł z celem wycofania z GPW (I-II 2007, rozliczenie ok. 12.02.2007), cena późniejszego wykupu niepotwierdzona https://www.bankier.pl/wiadomosc/CEDC-finalizuje-wezwanie-na-akcje-Polmosu-Bialystok-1546879.html
+20070903,hydrobud,0.00 # brak danych: połączenie Hydrobudowy Śląsk z Hydrobudową Włocławek (2007), parytetu wymiany nie znaleziono https://bip.knf.gov.pl/knf/pl/komponenty/img/Hydrobudowa_wloclaw_3_1646.07_1646.pdf
+20071213,elektroex,0.00 # upadłość Elektromontaż-Export, raporty przekazuje syndyk (2007) https://www.bankier.pl/wiadomosc/ELEKTROEX-Tresc-uchwal-podjetych-na-Zwyczajnym-Walnym-Zgromadzeniu-1646845.html
+20071221,css,29.66 # połączenie z Comp (10.12.2007): parytet 0,3708 akcji Comp serii K za 1 akcję CSS (wg sprawozdania zarządu CSS, fragment), zamknięcie COMP 80,00 zł 6.12.2007, ostatni kurs CSS 33,30 zł https://www.bankier.pl/static/att/emitent/2007-05/SPRAWOZDANIE_ZARZADU_CSS_POLACZENIE_COMP_200705250000052010.pdf
+20080121,elektrim,7.82 # wezwanie PAI Media (Z. Solorz-Żak) jako warunek wykluczenia z GPW, cena podniesiona z 6,25 do 7,82 zł (XII 2007) https://forsal.pl/artykuly/1033950,ile-zostalo-z-najwiekszego-czebolu-iii-rp.html
+20080318,jcauto,29.50 # połączenie z Inter Cars (29.02.2008): 1 akcja Inter Cars serii F za 4 akcje JC Auto, zamknięcie INTERCARS 118,00 zł 27.02.2008 https://www.bankier.pl/wiadomosc/JCAUTO-Uchwaly-podjete-przez-NWZA-w-dniu-14-11-2007-r-1668237.html
+20080411,prokom,127.40 # połączenie z Asseco Poland (1.04.2008): 1,82 akcji Asseco za 1 akcję Prokom, zamknięcie ASSECOPOL 70,00 zł 28.03.2008 https://www.money.pl/wiadomosci/acp.html?strona=25
+20080507,interia_pl,0.00 # brak danych: przymusowy wykup Bauer Media Invest (II 2008), ceny wykupu nie znaleziono https://www.sii.org.pl/7054/analizy/newsroom/raport-sii-koniec-przygody-z-gielda.html
+20080530,baca,437.09 # przymusowy wykup UniCredit po 129,40 EUR za akcję (ustalone 26.03.2007, wpis 21.05.2008), EURPLN 3,3778 z 29.05.2008 wyliczony z danych stooq WIG20 przez WIG20EUR, bez późniejszej dopłaty sądowej 24,60 EUR https://unicreditgroup.eu/en/press-media/press-releases-price-sensitive/2007/PressRelease0249.html
+20080606,opoczno,30.45 # połączenie z Cersanit (2008): 4 akcje Cersanit serii F za 3 akcje Opoczno, zamknięcie CERSANIT 22,84 zł 15.05.2008 https://www.pzu.pl/_fileserver/item/1509783
+20080623,toora,0.00 # upadłość Toora Poland (raporty podpisuje syndyk od II 2008), koniec notowań VI 2008 https://www.bankier.pl/gielda/notowania/akcje/TOORA/podstawowe-dane
+20080630,ldasa,0.00 # brak danych: przyczyny wycofania (VI 2008) ani ceny nie znaleziono https://www.bankier.pl/wiadomosc/LDASA-Termin-i-porzadek-obrad-ZWZA-Spolki-1778739.html
+20080822,praterm,0.00 # brak danych: wezwanie Dalkia Polska (XII 2007-II 2008, prawie 98 proc. akcji), ceny wezwania ani wykupu nie znaleziono https://www.bankier.pl/static/att/emitent/2008-03/Pismo_Prezesa_do_raportu_rocznego_za_2007_rok_200803140000082160.pdf
+20081016,abg,5.83 # połączenie z Asseco Poland (2.10.2008): 0,099 akcji Asseco za 1 akcję ABG, zamknięcie ASSECOPOL 58,90 zł 29.09.2008 https://www.bankier.pl/wiadomosc/ABG-PODPISANIE-PLANU-POLACZENIA-1775544.html
+20090206,kruk,5.64 # połączenie W.Kruk z Vistula i Wólczanka (2008/2009): 2,4 akcji V and W za 1 akcję W.Kruk (wg zestawienia emisji serii H), zamknięcie VISTULA 2,35 zł 29.12.2008 https://www.bankier.pl/gielda/notowania/new-connect/VRG/akcjonariat
+20090209,01nfi,0.00 # brak danych
+20090209,13fortuna,0.00 # brak danych
+20090225,gadugadu,23.50 # wezwanie MIH Poland Holdings (Naspers) na wszystkie akcje po 23,50 zł (XII 2007), wycofanie 2009 (cena późniejszego wykupu niepotwierdzona) https://www.bankier.pl/static/att/38000/1678625_20071203HolderwezwanieGaduGadu.pdf
+20090702,artman,92.65 # wezwanie LPP na 100 proc. akcji po 92,65 zł (2008), wycofanie 2009 (cena późniejszego wykupu niepotwierdzona) https://www.money.pl/wiadomosci/lpp.html?strona=18
+20090828,spray,0.00 # brak danych: wezwanie Vectra Inwestycje (III 2009, 98 proc. kapitału), wykluczenie 28.08.2009, ceny wezwania ani wykupu nie znaleziono https://www.gsmonline.pl/artykuly/vectra-ma-juz-calego-spraya
+20091015,stormm,0.00 # brak danych: przyczyny wycofania (IX 2009) ani ceny nie znaleziono https://www.bankier.pl/wiadomosc/STORMM-zwolanie-WZA-1960341.html
+20091102,krosno,0.00 # upadłość likwidacyjna Krośnieńskich Hut Szkła (27.03.2009) https://www.bankier.pl/wiadomosc/Sad-Rejonowy-w-Krosnie-oglosil-upadlosc-Krosnienskich-Hut-Szkla-1929800.html
+20100115,14zach,0.00 # brak danych: połączenie Zachodniego NFI z NFI Progress (30.12.2009), parytetu wymiany nie znaleziono https://www.bankier.pl/wiadomosc/14ZACH-Przejecie-Emitenta-przez-Narodowy-Fundusz-Inwestycyjny-Progress-S-A-2070684.html
+20100208,zntklapy,0.00 # upadłość likwidacyjna ZNTK Łapy (VII 2009), wycofanie z mocy prawa II 2010 https://forsal.pl/artykuly/342948,upadlosc-zntk-lapy-jest-juz-prawomocna.html
+20100224,prosper,8.34 # wezwanie Torfarm po 8,34 zł (2009), wykluczenie 24.02.2010 (cena późniejszego wykupu niepotwierdzona) https://www.parkiet.com/handel-i-konsumpcja/art23780641-torfarm-za-akcje-prospera-oferuje-w-wezwaniu-8-34-zl
+20100416,skyeurope,0.00 # upadłość SkyEurope (IX 2009, sąd w Bratysławie), zawieszenie notowań na GPW https://www.parkiet.com/firmy/art23670091-gielda-zawiesila-notowania-sky-europe
+20100505,immoeast,16.38 # połączenie z Immofinanz (29.04.2010), 3 akcje Immofinanz za 2 akcje Immoeast, kurs Immofinanz 10,92 zł z 04.05.2010 = stooq IIA 98,196 podzielone przez 8,9925 (stosunek stooq do surowego kursu GPW od 07.05.2013), bez dopłaty 0,088 akcji Immofinanz z ugody 2017 https://www.bankier.pl/wiadomosc/IMMOEAST-AG-Fuzja-Immoeast-AG-i-Immofinanz-AG-2125311.html
+20100525,bankier_pl,9.00 # wezwanie MIH Allegro podwyższone do 9,00 zł (2009), przymusowy wykup 2010 (cena wykupu niepotwierdzona, minimum ustawowe co najmniej 9,00 zł) https://www.bankier.pl/wiadomosc/Squeeze-out-na-zakonczenie-przygody-z-GPW-2086553.html
+20100630,optopol,20.00 # wezwanie Canon po 20 zł (19 zł dla rodziny Bogdanich), I-II 2010, przymusowy wykup ogłoszony 23.03.2010 https://forsal.pl/artykuly/381343,optopol-zegna-sie-z-gpw.html
+20100826,teta,14.00 # wezwanie UNIT4 podwyższone do 14,00 zł po kontrofercie Sage (VI-VII 2010), wykluczenie VIII 2010 https://www.sii.org.pl/3720/aktualnosci/ze-spolek/ogloszenie-o-zmianie-tresci-wezwania-na-spolke-teta-s-a.html
+20100902,wsip,17.15 # przymusowy wykup Pahoa Investments (Advent) po 17,15 zł po wezwaniu po tej samej cenie (IV 2010) https://forsal.pl/artykuly/417791,przeglad-wiadomosci-ze-spolek-30-kwietnia-2010-r.html
+20100928,htlstrefa,13.71 # wezwanie Terantium Investments (EQT) po 13,71 zł (X-XI 2009), następnie 100 proc. akcji i zniesienie dematerializacji https://forsal.pl/artykuly/358384,wezwanie-na-gieldzie-za-885-mln-zl.html
+20101207,zeg,0.00 # brak danych: ZEG, wezwanie ZZM z 2008, ceny przy wycofaniu (XII 2010) nie znaleziono https://www.sii.org.pl/1468/ochrona-praw/biezace-interwencje/stanowisko-sii-w-zwiazku-z-wezwaniem-do-sprzedazy-akcji-zeg-sa.html
+20101223,kable,29.00 # przymusowy wykup akcji nkt cables S.A. przez NKT Cables A/S po 29 zł (30.08.2010), wykluczenie 23.12.2010 https://www.bankier.pl/wiadomosc/KABLE-Przymusowy-wykup-akcji-nkt-cables-S-A-2200371.html
+20101231,nepentes,28.00 # wezwanie Sanofi-Aventis po 28 zł dla akcjonariuszy mniejszościowych (26 zł dla większościowych), zakończone VIII 2010, prawo do przymusowego wykupu i wycofania https://www.parkiet.com/handel-i-konsumpcja/art23397371-sanofi-aventis-chce-zaplacic-420-mln-zl-za-nepentes
+20110112,dzpolska,0.00 # brak danych: DZ Bank Polska, ceny wykupu ani wezwania przed wycofaniem (2010) nie znaleziono https://www.bankier.pl/static/att/emitent/2011-03/Sprawozdanie_Zarzadu_z_dzialalnosci_DZBANK_Polska_SA_201103160000167920.pdf
+20110117,orzel,0.00 # upadłość likwidacyjna Zakłady Lniarskie Orzeł w Mysłakowicach (2010) https://www.bankier.pl/wiadomosc/ORZEL-Informacja-o-sprawozdaniu-za-III-kwartal-2010-2239566.html
+20110117,ruch,10.70 # wezwanie Lurena Investments po 10,70 zł z celem wycofania z GPW (VIII-IX 2010) https://www.parkiet.com/handel-i-konsumpcja/art23329981-10-7-zl-za-walor-ruchu-daje-lurena
+20110117,swarzedz,0.00 # upadłość likwidacyjna Swarzędz Meble w likwidacji (2010), wycofanie z mocy prawa I 2011 https://www.bankier.pl/gielda/notowania/akcje/SWARZEDZ/wiadomosci
+20110202,energopn,14.48 # połączenie z Polimex-Mostostal (4.01.2011): 3,62 akcji Polimeksu za 1 akcję Energomontażu-Północ, zamknięcie POLIMEXMS 4,00 zł 30.12.2010 https://www.parkiet.com/budownictwo/art23340891-polimex-mostostal-mniej-akcji-za-energomontaz-pln
+20110202,nafta,24.16 # połączenie Naftobudowy z Polimex-Mostostal (4.01.2011): 6,04 akcji Polimeksu za 1 akcję Naftobudowy, zamknięcie POLIMEXMS 4,00 zł 30.12.2010 https://www.parkiet.com/budownictwo/art23341671-akcjonariusze-polimeksu-zgodzili-sie-na-porzadki-w-grupie
+20110314,techmex,0.00 # upadłość likwidacyjna (30.11.2009), wykluczenie decyzją KNF, ostatnie notowanie 11.03.2011 https://www.bankier.pl/wiadomosc/TECHMEX-Komunikat-i-Uchwala-Zarzadu-GPW-2298846.html
+20110321,wolainfo,3.70 # wezwanie Devoteam po 3,70 zł z celem wycofania z GPW (VI-VII 2010) https://www.parkiet.com/technologie/art23400611-wola-info-devoteam-wycofa-spolke-z-gpw
+20110517,irena,0.00 # upadłość likwidacyjna Huty Szkła Irena (22.10.2010), wycofanie z mocy prawa https://www.parkiet.com/budownictwo/art22159201-dzis-ostatni-dzien-notowan-hsg-irena
+20111017,polrest,0.00 # upadłość likwidacyjna (postanowienie 16.12.2010), wykluczenie X 2011 https://www.bankier.pl/wiadomosc/POLREST-S-A-Ogloszenie-upadlosci-Emitenta-2260208.html
+20111108,mmppl,9.70 # przymusowy wykup akcji Multimedia Polska po 9,70 zł przez akcjonariuszy porozumienia (VIII 2011) https://www.bankier.pl/wiadomosc/Squeeze-out-na-zakonczenie-przygody-z-GPW-2086553.html
+20111220,novitus,25.68 # połączenie z Comp (2011): 1 akcja Comp serii L za 2,36780345 akcji Novitus, zamknięcie COMP 60,80 zł 29.11.2011 https://www.comp.com.pl/wp-content/uploads/2020/11/planpolaczenia3.pdf
+20120312,elstaroil,6.50 # wezwanie ADM podwyższone z 5,50 do 6,50 zł (2011), ADM nabył 100 proc. akcji, ostatnie notowanie 9.03.2012 https://www.parkiet.com/surowce-i-paliwa/art22018961-adm-wygral-walke-o-elstar-oils
+20120618,noblebank,3.71 # połączenie z Get Bank (1.06.2012): 2,4112460520 akcji Get Bank za 1 akcję Getin Noble Bank, zamknięcie GETBANK 1,54 zł 31.05.2012 (ostatnia sesja ze zmianą kursu GNB) https://www.bankier.pl/wiadomosc/GETIN-NOBLE-BANK-S-A-PLAN-POLACZENIA-GETIN-NOBLE-BANK-S-A-i-GET-BANK-S-A-2483483.html
+20120807,swiecie,72.00 # wezwanie Mondi po 72 zł (podwyższone z 69 zł, IV 2012), Mondi nabył 100 proc. akcji https://www.mondigroup.com/news-and-insight/2012/mondi-group-completes-acquisition-of-minority-interest-in-mondi-swiecie-s.a
+20121019,newworldn,17.17 # przymusowy wykup akcji NWR N.V. przez NWR Plc po 3,96 EUR wg zamknięcia NWR Plc w Pradze 18.06.2012 (wyrok 19.06.2012), w PLN: zamknięcie NEWWORLDR 17,17 zł 18.06.2012 https://rmsystem.cz/udalosti/10522-squeeze-out-judgement
+20121023,tueuropa,193.00 # wezwanie Talanx i Meiji Yasuda na 100 proc. akcji po 193 zł (I-IV 2012), następnie wycofanie z GPW https://www.bankier.pl/wiadomosc/Sa-kupcy-na-Towarzystwo-Ubezpieczen-Europa-2453844.html
+20121025,jago,0.00 # upadłość likwidacyjna (postanowienie z 5.04.2012, prawomocne 24.04.2012), sąd odmówił zmiany na układową (X 2012) https://www.bankier.pl/wiadomosc/JAGO-Informacja-o-zamierzeniach-Zarzadu-Firmy-Handlowej-JAGO-S-A-w-upadlosci-likwidacyjnej-2521990.html
+20121130,centklima,0.00 # brak danych: Centrum Klima, ceny wezwania ani wykupu przed wycofaniem (XI 2012) nie znaleziono https://www.bankier.pl/wiadomosc/CENTRUM-KLIMA-S-A-Rejestracja-obnizenia-kapitalu-zakladowego-Spolki-2629928.html
+20130125,kredytb,16.84 # połączenie z BZ WBK: 0,0696 akcji BZ WBK za 1 akcję Kredyt Banku (zamknięcie BZ WBK 241,90 zł 28.12.2012), rejestracja 4.01.2013 https://www.bankier.pl/wiadomosc/Od-wrzesnia-BZWBK-i-Kredyt-Bank-pod-jedna-marka-2750612.html
+20130219,pollenae,9.90 # wezwanie TZMO po 9,90 zł z celem wycofania z GPW (IX-X 2012), przymusowy wykup 15.11.2012 https://www.bankier.pl/wiadomosc/POLLENAE-Stanowisko-Zarzadu-F-K-POLLENA-EWA-S-A-dotyczace-Wezwania-2628873.html
+20130402,hbpolska,0.00 # Hydrobudowa Polska (dawniej Hydrobudowa Włocławek, grupa PBG): upadłość likwidacyjna (2012-2013) https://www.gazetaprawna.pl/biznes/artykuly/10668379,kolejna-wielka-spolka-budowlana-zniknie-z-rynku-sad-pozwolil-na-ogloszenie-upadlosci-likwidacyjnej-hydrobudowy.html
+20130415,eko,7.00 # wezwanie Ecorse Investments (Advent) po 7 zł z celem wycofania z GPW, 97,98 proc. akcji (XI 2012), cena późniejszego wykupu niepotwierdzona, ostatnie zamknięcie 5,02 zł 12.04.2013 https://www.parkiet.com/handel-i-konsumpcja/art21619721-advent-kupil-97-98-proc-akcji-eko-holding
+20130610,cedc,0.00 # umorzenie akcji w reorganizacji Chapter 11 bez wypłaty dla akcjonariuszy (VI 2013) https://prnewswire.com/news-releases/cedc-confirms-effective-date-of-its-reorganization-plan-expected-to-occur-within-three-business-days-209649221.html
+20130611,zelmer,40.00 # wezwanie BSH po 40 zł (I-III 2013), następnie przymusowy wykup (cena wykupu niepotwierdzona), wykluczenie 11.06.2013 https://www.bankier.pl/wiadomosc/ZELMER-Wykluczenie-z-obrotu-gieldowego-na-Glownym-Rynku-GPW-akcji-spolki-Zelmer-S-A-2844142.html
+20130703,kov,1.16 # zmiana nazwy na Serinus Energy z nowym ISIN CA81752K1057 i scalenie akcji 10:1 (VI 2013), pierwsze zamknięcie SERINUS 11,60 zł 3.07.2013 https://www.globenewswire.com/news-release/2013/06/21/1410056/0/en/Kulczyk-Oil-Ventures-Announces-Results-of-Annual-General-and-Special-Meeting-and-Provides-Update-on-Timing-of-Completion-of-Winstar-Acquisition.html
+20130729,euromark,0.00 # upadłość, raporty bieżące przekazuje syndyk (2013) https://www.bankier.pl/wiadomosc/EUROMARK-POLSKA-S-A-Ogloszenie-upadlosci-spolki-zaleznej-2817647.html
+20130816,poljadlo,0.00 # upadłość likwidacyjna ogłoszona przez sąd w Krakowie (I 2013) https://www.bankier.pl/gielda/notowania/akcje/POLJADLO/wiadomosci
+20130930,bomi,0.00 # upadłość likwidacyjna (III 2013), wykluczenie 26.09.2013 https://www.sii.org.pl/7808/ochrona-praw/biezace-interwencje/akcje-bomi-na-wniosek-akcjonariusza-syndyk-doreczy-listownie.html
+20131210,polaqua,0.00 # brak danych: wykluczenie 10.12.2013 na podstawie decyzji KNF o wycofaniu, ceny wezwania delistingowego nie znaleziono https://www.bankier.pl/wiadomosc/P-R-I-POL-AQUA-S-A-Uchwala-Zarzadu-Gieldy-w-sprawie-wykluczenia-z-obrotu-gieldowego-P-R-I-POL-AQUA-S-A-3009075.html
+20131217,permedia,9.45 # wezwanie LU Chemie z celem wycofania z GPW, cena podniesiona na żądanie KNF z 7,00 do 9,45 zł (2013), wykluczenie 17.12.2013 https://www.sii.org.pl/6874/ochrona-praw/biezace-interwencje/czy-cena-w-wezwaniu-na-akcje-permedii-zostala-ustalona-prawidlowo-sii-zawiadamia-knf-a-inwestor-koryguje-cene.html
+20140107,novakbm,0.00 # umorzenie akcji decyzją Banku Słowenii o środkach nadzwyczajnych (XII 2013) https://intranet.knf.gov.pl/knf/pl/komponenty/img/KNF_Nova_KBM_21_01_2014_53329.pdf
+20140211,mispol,0.00 # brak danych: wezwanie NDX (2012/2013), zniesienie dematerializacji uchwałą NWZ, ceny wycofania nie znaleziono https://biznes.interia.pl/gieldy/aktualnosci/news-ofe-polsat-wycofal-pozew-ws-zniesienia-dematerializacji-akcj,nId,3879922
+20140310,armatura,1.70 # wezwanie PZU FIZAN BIS po 1,70 zł (IX-X 2013), przymusowy wykup I 2014 (cena niepotwierdzona) https://forsal.pl/artykuly/745928,pzu-przejmuje-armature-krakow.html
+20140311,energopld,0.00 # upadłość likwidacyjna Energomontaż-Południe (2013), raporty przekazuje syndyk https://www.bankier.pl/wiadomosc/ENERGOPLD-Harmonogram-publikacji-raportow-okresowych-w-roku-2014-3028943.html
+20140321,barlinek,1.30 # wezwanie delistingowe M. Sołowowa po 1,30 zł (X-XI 2013), przymusowy wykup I 2014 (cena niepotwierdzona) https://www.bankier.pl/wiadomosc/Wezwanie-na-akcje-Barlinka-Solowow-przejmuje-wszystko-2955612.html
+20141007,greeneco,0.00 # brak danych: Green Eco (dawniej Anti), przyczyny wycofania ani ceny nie znaleziono https://www.bankier.pl/gielda/notowania/akcje/GREENECO/wiadomosci
+20141114,nordeabp,47.99 # wezwanie i przymusowy wykup PKO BP po 47,99 zł (V 2014) https://www.pkobp.pl/en/investor-relations/current-reports/current-report-no-282014-acquisition-of-shares-in-nordea-bank-polska-sa
+20150102,mieszko,3.99 # wezwanie Bisantio Investments po 3,99 zł (IX-X 2014), wykluczenie uchwałą GPW 1465/2014 https://www.sii.org.pl/8001/analizy/newsroom/mieszko-czy-spolka-juz-niedlugo-zniknie-z-gieldy.html
+20150210,bakalland,2.80 # wezwanie delistingowe Innova Phoenix i EMP Investments po 2,80 zł (IX-X 2014), potem połączenie z Innova Phoenix https://www.bankier.pl/wiadomosc/Jest-wezwanie-na-Bakalland-Kurs-wystrzelil-7217206.html
+20150407,euimplant,0.00 # upadłość likwidacyjna Euroimplant (2014-2015) https://intranet.knf.gov.pl/knf/pl/komponenty/img/KNF_zawieszenie_Euroimplant_6_10_2014_53352.pdf
+20150427,jupiter,0.28 # połączenie z KCI (2015): 14 akcji KCI za 1 akcję Jupiter (wg Reuters), zamknięcie KCI 0,02 zł 9.04.2015 (kurs groszowy) https://www.stockopedia.com/share-prices/kci-sa-WAR:KCI/news/brief-kci-to-raise-capital-by-41-6-mln-zlotys-to-merge-with-jupiter-019e6a88-5d5a-7c09-b711-5841fa1d8326/
+20150518,bnppl,66.63 # połączenie z BGŻ: 5 akcji BGŻ za 6 akcji BNPP Polska (zamknięcie BGŻ 79,95 zł 24.04.2015) https://bnpparibas.pl/_fileserver/item/1503072
+20150525,bipromet,6.29 # wezwanie i przymusowy wykup KGHM po 6,29 zł (IV 2015) https://www.bankier.pl/gielda/notowania/akcje/BIPROMET/wiadomosci
+20150525,gant,0.00 # upadłość likwidacyjna, wykluczenie uchwałą GPW 387/2015 z dniem 25.05.2015 https://www.bankier.pl/wiadomosc/GANT-Wykluczenie-z-obrotu-akcji-Emitenta-7255579.html
+20150721,one2one,0.00 # upadłość likwidacyjna One-2-One (2015) https://www.bankier.pl/gielda/notowania/akcje/ONE2ONE/podstawowe-dane
+20150911,dss,0.00 # upadłość likwidacyjna Dolnośląskie Surowce Skalne (prawomocna 10.03.2015), wykluczenie z mocy prawa https://www.sii.org.pl/5724/analizy/newsroom/knf-zawiesza-obrot-akcjami-dss.html
+20150929,globcityhd,47.70 # skup akcji własnych przed wycofaniem po 47,70 zł (VI 2015), po holenderskim podatku 41,73 zł netto https://www.sii.org.pl/9050/analizy/newsroom/global-city-holdings-wykupi-akcje-po-47-7-zl.html
+20151006,tvn,20.00 # wezwanie i przymusowy wykup Scripps (Southbank Media) po 20 zł (IX 2015) https://www.money.pl/gielda/wiadomosci/artykul/przymusowy-wykup-akcji-tvn-spolka-zniknie-z,187,0,1910459.html
+20151027,yawal,0.00 # brak danych: zniesienie dematerializacji (uchwała WZ 2014) bez potwierdzonego wezwania delistingowego, wcześniejsze wezwanie Mzyków po 5,99 zł, kurs przed wycofaniem 3,46 zł https://www.sii.org.pl/8170/ochrona-praw/biezace-interwencje/czy-akcje-yawal-s-a-opuszcza-gpw-sii-kieruje-pismo-do-knf.html
+20151116,advadis,0.00 # upadłość likwidacyjna (zmiana z układowej 5.05.2015, sąd w Katowicach) https://forsal.pl/artykuly/869020,advadis-nie-zawarl-ukladu-z-wierzycielami.html
+20151116,pboaniola,0.00 # upadłość likwidacyjna, raporty przekazuje syndyk (2015) https://intranet.knf.gov.pl/knf/pl/komponenty/img/zawieszenie_obrotu_akcjami_20150605.pdf
+20160202,ecard,4.00 # przymusowy wykup MCI.EuroVentures po 4 zł (22.10.2015) https://forsal.pl/artykuly/900409,fundusz-mci-oglasza-przymusowy-wykup-akcji-ecardu-po-4-zl-za-sztuke.html
+20160210,ace,16.20 # wezwanie i przymusowy wykup Grupo Industrial Saltillo po 16,20 zł (XII 2015) https://www.money.pl/gielda/wiadomosci/artykul/gis-rozpoczal-przymusowy-wykup-wszystkich,194,0,1985474.html
+20160307,ekancelar,0.00 # upadłość likwidacyjna (2015), wykluczenie 2016 https://www.bizraport.pl/krs/0000366992/e-kancelaria-grupa-prawno-finansowa-spolka-akcyjna-w-upadlosci-likwidacyjnej
+20160315,kofola,57.00 # przymusowy wykup Kofola CS po 57 zł (2016) https://forsal.pl/artykuly/906668,kofola-cs-oglosila-przymusowy-wykup-02-proc-akcji-spolki-kofola-po-57-zl-szt.html
+20160322,teresa,15.45 # wezwanie i przymusowy wykup Sigvaris po 15,45 zł https://www.money.pl/gielda/wiadomosci/artykul/sigvaris-holding-skupil-wszystkie-pozostale,143,0,1995151.html
+20160401,msxresour,0.00 # wykluczenie decyzją KNF (kara 400 tys. zł, bezterminowo), upadłość likwidacyjna 2015 https://www.bankier.pl/wiadomosc/KNF-bezterminowo-wykluczyla-MSX-Resources-SA-z-obrotu-na-GPW-3482839.html
+20160412,ivmx,6.01 # wezwanie i przymusowy wykup Asseco Poland po 6,01 zł (XII 2015) https://www.parkiet.com/technologie/art21077261-klopotliwy-prezent-dla-asseco-od-infovide
+20160524,alterco,0.00 # wykluczenie decyzją KNF (bezterminowe, 22.03.2016), wykluczenie z obrotu 24.05.2016 https://www.biznesradar.pl/a/4107,gpw-wyklucza-alterco-z-obrotu-z-dniem-24-maja
+20160606,efh,0.00 # upadłość likwidacyjna (2015), wykluczenie 06.06.2016 https://www.parkiet.com/komunikaty-espi/art29526971-efh-zmiana-stanu-posiadania-akcji-emitenta
+20160609,greminwes,0.00 # brak danych: połączenie z KCI (2016), parytetu wymiany nie znaleziono https://www.marketscreener.com/quote/stock/KCI-SPOLKA-AKCYJNA-11193994/news/KCI-Spolka-Akcyjna-agreed-to-acquire-substantially-all-assets-of-Gremi-Inwestycje-S-A--38231213/
+20160613,dtp,4.90 # wezwanie PRA Group po 4,90 zł (2016), cena wykupu niepotwierdzona https://www.bankier.pl/wiadomosc/PRA-Group-wzywa-do-sprzedazy-100-proc-akcji-DTP-po-4-9-zl-za-akcje-3492351.html
+20160614,duon,3.85 # przymusowy wykup Fortum po 3,85 zł (08.04.2016) https://forsal.pl/artykuly/933380,fortum-oglosil-przymusowy-wykup-akcji-grupy-duon-od-dzis-do-8-kwietnia.html
+20160630,polymetal,0.00 # brak danych: zawieszona od 2015 na żądanie KNF, przyczyny wykluczenia nie znaleziono https://intranet.knf.gov.pl/knf/pl/komponenty/img/zawieszenie_Polymetal_PCGuard_1102015.pdf
+20160809,midas,0.81 # przymusowy wykup Polkomtel po 0,81 zł (31.05.2016) https://www.money.pl/gielda/wiadomosci/artykul/polkomtel-oglosil-przymusowy-wykup-6-76,13,0,2089741.html
+20160822,travelpl,3.73 # wezwanie Invia po 3,73 zł (IV-V 2016), cena przymusowego wykupu niepotwierdzona https://www.sii.org.pl/10052/analizy/newsroom/wezwanie-na-pozostale-akcje-travelplanet-po-kursie-3-73-zl.html
+20160830,rovese,2.61 # wezwanie FTF Galleon po 2,61 zł (IV 2016), zniesienie dematerializacji https://www.bankier.pl/wiadomosc/FTF-Galleon-wzywa-do-sprzedazy-7-08-proc-akcji-Rovese-po-2-61-zl-za-akcje-3507989.html
+20161018,nfiemf,4.35 # wezwanie i przymusowy wykup Krockella po 4,35 zł (29.07.2016) https://www.biznesradar.pl/a/7017,krockella-oglosila-przymusowy-wykup-1-3-akcji-emf-po-4-35-zl-za-sztuke
+20161206,magellan,68.00 # przymusowy wykup Mediona po 68 zł (30.06.2016) https://www.biznesradar.pl/a/5804,mediona-oglosila-przymusowy-wykup-1-87-akcji-magellana-po-68-zl-za-szt
+20161220,bankbph,31.19 # wezwanie i przymusowy wykup Alior Bank po 31,19 zł (23.09.2016) https://www.money.pl/gielda/wiadomosci/artykul/alior-bank-oglosil-przymusowy-wykup-0-58,165,0,2157477.html
+20170110,pekaes,14.15 # wezwanie KH Logistyka/PEK II po 14,15 zł, wykupu nie znaleziono https://www.sii.org.pl/10658/analizy/newsroom/glowni-akcjonariusze-pekaes-wzywaja-do-sprzedazy-pozostalych-akcji-spolki.html
+20170221,tfone,3.10 # wezwanie i przymusowy wykup Kaps Investment po 3,10 zł https://www.money.pl/gielda/wiadomosci/artykul/kaps-investment-oglosil-squeeze-out-8-88,180,0,2215604.html
+20170321,graal,26.00 # wezwanie Kowalski/Greenwich po 26 zł (2016), zniesienie dematerializacji, wykupu nie znaleziono https://www.bankier.pl/wiadomosc/GRAAL-Informacja-o-podpisaniu-umowy-inwestycyjnej-oraz-umowy-wspolnikow-7474813.html
+20170328,topmedica,0.00 # oddalenie wniosków o upadłość z braku majątku (2016), wykluczenie 28.03.2017 https://www.bankier.pl/wiadomosc/TOPMEDICAL-S-A-Informacje-biezace-i-okresowe-7502557.html
+20170418,hutmen,5.31 # przymusowy wykup Boryszew po 5,31 zł (17.01.2017) https://www.biznesradar.pl/a/14110,boryszew-i-spolki-zalezne-oglosily-squeeze-out-9-96-akcji-hutmena-po-5-31-zl
+20170502,assecoslo,23.50 # wezwanie delistingowe Asseco Poland po 23,50 zł (XI-XII 2016), kurs przed wycofaniem 19,37 zł https://www.biznesradar.pl/a/18866,gpw-wykluczyla-akcje-asseco-ce-z-obrotu-od-2-maja
+20170522,westaisic,0.00 # brak danych: zawieszona od 2015, upadłość spółek zależnych, przyczyny wykluczenia nie znaleziono https://forsal.pl/tagi/jj-auto
+20170606,kofol,78.60 # wezwanie delistingowe KSM Investment po 78,60 zł (XII 2016), dalej notowana w Pradze, kurs przed wycofaniem 63,00 zł https://www.biznesradar.pl/a/15141,w-wezwaniu-ksm-investment-na-akcje-kofoli-nie-zlozono-zadnego-zapisu
+20170620,aplitt,1.25 # przymusowy wykup Stefczyk Nieruchomości po 1,25 zł (II 2017) https://www.bankier.pl/wiadomosc/Zadanie-przymusowego-wykupu-akcji-spolki-Aplitt-SA-7497078.html
+20170620,farmacol,52.00 # wezwanie i przymusowy wykup A. Olszewski po 52 zł (III 2017) https://www.biznesradar.pl/a/15924,a-olszewski-oglosil-przymusowy-wykup-2-21-mln-akcji-farmacolu-po-52-zl-akcje
+20170712,polcolorit,5.80 # wezwanie Unilin po 5,80 zł, przymusowy wykup 23.05.2017 (cena niepotwierdzona) https://www.bankier.pl/wiadomosc/POLCOLORIT-Informacja-o-planowanym-przymusowym-wykupie-akcji-Polcolorit-S-A-7514329.html
+20170822,bacd,0.00 # brak danych: upadłość układowa, przyczyny wykluczenia 22.08.2017 nie znaleziono https://www.bankier.pl/gielda/notowania/akcje/BACD/kalendarium
+20170919,inpost,11.00 # wezwanie i przymusowy wykup AI Prime po 11 zł (29.05.2017) https://www.biznesradar.pl/a/18113,cena-w-wezwaniu-na-integer-pl-podniesiona-do-49-zl-na-inpost-do-11-zl
+20170919,integerpl,49.00 # wezwanie i przymusowy wykup AI Prime i R. Brzoska po 49 zł (29.05.2017) https://www.biznesradar.pl/a/18113,cena-w-wezwaniu-na-integer-pl-podniesiona-do-49-zl-na-inpost-do-11-zl
+20170919,olympic,7.91 # wezwanie delistingowe HansaAssets po 7,91 zł (IV-V 2017), dalej notowana w Tallinie https://www.biznesradar.pl/a/17439,hansaassets-oglosilo-wezwanie-na-0-06-akcji-olympic-celem-delisting-z-gpw
+20170919,pegas,127.00 # wezwanie delistingowe z GPW po 127 zł (I 2017), dalej notowana w Pradze (oferta R2G 1010 CZK) https://www.biznesradar.pl/a/13950,pegas-nonwovens-wycofa-akcje-z-gpw-oglosil-wezwanie-z-cena-127-zl-szt
+20170929,pelion,59.04 # wezwanie i przymusowy wykup KIPF po 59,04 zł (13.06.2017) https://www.biznesradar.pl/a/19939,kipf-zamierza-rozpoczac-przymusowy-wykup-akcji-peliona-8-czerwca
+20171005,cashflow,0.00 # wykluczenie decyzją KNF (kara 250 tys. zł, bezterminowo) https://www.money.pl/gielda/wiadomosci/artykul/knf-wykluczyla-akcje-cash-flow-z-obrotu,147,0,2035347.html
+20171010,mclogic,59.00 # przymusowy wykup Asseco BS po 59 zł (24.07.2017) https://www.sii.org.pl/11495/analizy/newsroom/asseco-bs-oglosilo-wezwanie-na-akcje-macrologic-po-59-zl.html
+20171128,polna,0.00 # brak danych: wezwanie Z. Jakubasa (VII 2017), ceny wezwania ani wykupu nie znaleziono https://www.bankier.pl/wiadomosc/POLNA-Zmiana-stanu-posiadania-akcji-7533510.html
+20180109,paged,59.00 # wezwanie i przymusowy wykup Mespila po 59 zł (17.10.2017) https://www.biznesradar.pl/a/25937,mespila-oglosila-przymusowy-wykup-prawie-10-akcji-pagedu
+20180115,fota,0.00 # upadłość likwidacyjna, wykluczenie 15.01.2018 https://rejestr.io/krs/47702/fota
+20180130,exillon,7.15 # wezwanie delistingowe Seneal po 7,15 zł (2017), dalej notowana w Londynie https://www.biznesradar.pl/a/22297,seneal-oglosila-wezwanie-na-0-0064-akcji-exillon-energy-po-7-15-zl-szt
+20180220,fam,0.00 # brak danych: zniesienie dematerializacji (NWZ 10.01.2018) bez potwierdzonego wezwania delistingowego, wcześniejsze wezwanie V 2017 po 4,20 zł, kurs przed wycofaniem 1,80 zł https://www.parkiet.com/komunikaty-espi/art27718911-fam-sa-uchwala-zarzadu-gpw-w-warszawie-w-sprawie-wykluczenia-z-obrotu-gieldowego-na-glownym-rynku-gpw-akcji-fam-s-a
+20180220,uniwheels,247.87 # wezwanie Superior po 247,87 zł (2017), wycofanie bez przymusowego wykupu https://www.money.pl/gielda/wiadomosci/artykul/superior-i-uniwheels-podtrzymuja-zamiar,136,0,2372232.html
+20180322,b3system,0.00 # wykluczenie decyzją KNF (bezterminowe, utrzymane 06.02.2018) https://www.biznesradar.pl/a/33523,knf-utrzymala-kary-dla-fundacji-przystan-b3system-i-ukarala-essevea-limited
+20180403,synthos,4.93 # przymusowy wykup FTF Galleon po 4,93 zł (2018) https://www.biznesradar.pl/a/31093,ftf-galleon-oglosil-przymusowy-wykup-pozostalych-akcji-synthosu-po-4-93-zl-szt
+20180419,kerdos,0.00 # upadłość, wykluczenie 19.04.2018 https://www.biznesradar.pl/a/42633,gielda-wykluczyla-kerdos-z-obrotu-z-dniem-19-kwietnia
+20180424,gekoplast,15.31 # wezwanie i przymusowy wykup Sacellum po 15,31 zł (21.02.2018) https://www.biznesradar.pl/a/34816,sacellum-oglosilo-przymusowy-wykup-akcji-gekoplastu-po-15-31-zl-za-szt
+20180529,robyg,4.00 # przymusowy wykup Bricks po 4 zł (07.03.2018) https://forsal.pl/artykuly/1108318,bricks-acquisitions-limited-oglosil-przymusowy-wykup-184-akcji-robyga-po-4-zl.html
+20180604,alma,0.00 # upadłość (21.11.2017), wykluczenie 03.06.2018 uchwałą GPW 541/2018 https://bank.pl/?p=253370
+20180604,hawe,0.00 # wykluczenie decyzją KNF (kara 700 tys. zł), upadłość, wykluczenie 02.06.2018 https://www.bankier.pl/wiadomosc/Akcje-Hawe-w-czerwcu-zostana-wykluczone-z-obrotu-na-GPW-7591250.html
+20180611,fortuna,29.80 # wezwanie delistingowe Fortbet na GPW po 29,80 zł (2018), w Pradze 182,50 CZK https://www.money.pl/gielda/wiadomosci/artykul/fortbet-oglosil-wezwanie-na-0-68-akcji,162,0,2395298.html
+20180611,wdx,14.88 # przymusowy wykup po 14,88 zł (19.03.2018) https://www.bankier.pl/wiadomosc/WDX-Przymusowy-wykup-akcji-7577651.html
+20180713,aviaaml,0.00 # brak danych: wezwanie delistingowe HAIFO (III-IV 2018), ceny nie znaleziono, kurs przed wycofaniem 4,20 zł https://www.parkiet.com/komunikaty-espi/art28490991-aviaam-leasing-ab-regarding-announcement-of-the-circular-of-the-tender-offer-aimed-at-delisting-the-shares-of-ab-aviaam-leasing-from-trading-on-the-warsaw-stock-exchange
+20180807,aathold,24.50 # przymusowy wykup Lock Syndication po 24,50 zł (25.04.2018) https://www.bankier.pl/gielda/notowania/akcje/AATHOLD/wiadomosci
+20180821,emperia,100.00 # przymusowy wykup Maxima Grupe po 100 zł (17.05.2018) https://www.biznesradar.pl/a/46489,maxima-grupe-oglosilo-przymusowy-wykup-2-87-akcji-emperii-po-100-zl-szt
+20180911,pccinter,2.66 # przymusowy wykup PCC SE po 2,66 zł (07.03.2018) https://www.biznesradar.pl/a/36934,pcc-se-oglosilo-przymusowy-wykup-6-09-mln-akcji-pcc-intermodal-po-2-66-zl-szt
+20180928,colian,4.10 # przymusowy wykup po 4,10 zł (25.07.2018) https://www.biznesradar.pl/a/55491,glowni-akcjonariusze-colian-oglosili-przymusowy-wykup-akcji-po-4-1-zl-szt
+20181029,mni,0.00 # oddalenie wniosku o upadłość (04.04.2018), wykluczenie 27.10.2018 https://www.bankier.pl/wiadomosc/GPW-wykluczenie-z-obrotu-akcji-spolki-MNI-S-A-7622342.html
+20181120,aviasg,15.18 # wezwanie delistingowe Haifo i inwestorów po 15,18 zł (VII-VIII 2018), dalej notowana w Wilnie https://www.sii.org.pl/12338/analizy/newsroom/grupa-inwestorow-wzywa-do-sprzedazy-akcji-ab-avia-solutions-group.html
+20181127,polmed,2.92 # wezwanie i przymusowy wykup po 2,92 zł (26.09.2018) https://www.bankier.pl/wiadomosc/POLMED-S-A-Informacja-o-nabyciu-przez-Polmed-S-A-akcji-wlasnych-7617050.html
+20181221,wistil,53.36 # przymusowy wykup po 53,36 zł (VII 2018) https://www.bankier.pl/gielda/notowania/akcje/WISTIL/wiadomosci
+20181228,bytom,2.79 # połączenie z Vistula Group: 0,72 akcji VRG (zamknięcie 3,87 zł 28.11.2018), źródła podają też parytet 0,82 z planu 2017 https://www.bankier.pl/wiadomosc/NWZ-Vistula-Group-zgodzilo-sie-na-polaczenie-z-Bytomiem-7623681.html
+20190102,petrolinv,0.00 # wykluczenie decyzją KNF (kara 800 tys. zł, decyzja utrzymana 26.05.2017) https://www.sii.org.pl/10529/analizy/newsroom/koniec-akcji-petrolinvestu-na-gpw.html
+20190111,gorenje,51.77 # wezwanie i przymusowy wykup Hisense po 12 EUR (2018) przeliczony kursem NBP 4,3144 z 05.11.2018 https://seenews.com/news/hisense-gets-approval-to-squeeze-out-minorities-in-slovenias-gorenje-626912
+20190118,prochnik,0.00 # upadłość (prawomocna 17.07.2018), wykluczenie 18.01.2019 uchwałą GPW 14/2019 https://www.bankier.pl/wiadomosc/GPW-wykluczenie-z-obrotu-akcji-spolki-PROCHNIK-S-A-W-UPADLOSCI-7635969.html
+20190320,hyperion,0.00 # likwidacja, oddalenie wniosku o upadłość, wykluczenie uchwałą GPW 142/2019 https://www.bankier.pl/wiadomosc/GPW-wykluczenie-z-obrotu-gieldowego-na-Glownym-Rynku-GPW-akcji-spolki-HYPERION-SA-W-LIKWIDACJI-7645753.html
+20190326,abadonre,4.44 # przymusowy wykup Murapol po 4,44 zł (I 2019) https://bank.pl/gpw-zawiesila-obrot-akcjami-abadon-real-estate/
+20190327,indata,0.00 # upadłość, wykluczenie 27.03.2019 uchwałą GPW 201/2019 https://www.bankier.pl/wiadomosc/GPW-wykluczenie-z-obrotu-gieldowego-na-Glownym-Rynku-GPW-akcji-spolki-INDATA-SA-7649013.html
+20190416,pemug,0.00 # brak danych: przyczyny wykluczenia 16.04.2019 nie znaleziono https://www.bankier.pl/wiadomosc/GPW-wykluczy-z-obrotu-akcje-ABM-Solid-z-dniem-27-lipca-7711117.html
+20190509,buwog,125.82 # przymusowy wykup Vonovia po 29,05 EUR (2018) przeliczony kursem NBP 4,3313 z 31.10.2018 https://www.bankier.pl/wiadomosc/BUWOG-AG-Cash-compensation-for-BUWOG-s-minority-shareholders-set-at-EUR-29-05-per-share-7608749.html
+20190618,netmedia,12.50 # cena od użytkownika 2026-12-15 (wcześniej oferta skupu po 10,30 zł XI 2018) https://www.bankier.pl/wiadomosc/NETMEDIA-S-A-Informacja-o-zamiarze-rozpoczecia-skupu-akcji-Netmedia-S-A-7629235.html
+20190701,sanpl2,370.80 # asymilacja akcji serii M z akcjami SANPL 1:1 od 01.07.2019, zamknięcie SANPL 28.06.2019 https://www.santander.pl/en/investor-relations/banco-santander-group/current-reports-espi/list/current-report-espi-no-42-2019
+20190729,abmsolid,0.00 # upadłość likwidacyjna, wykluczenie 27.07.2019 https://www.bankier.pl/wiadomosc/GPW-wykluczy-z-obrotu-akcje-ABM-Solid-z-dniem-27-lipca-7711117.html
+20190822,qumak,0.00 # upadłość (05.02.2019), wykluczenie 22.08.2019 https://bank.pl/?p=295231
+20190930,ginorossi,0.55 # wezwanie i przymusowy wykup CCC po 0,55 zł (12.07.2019) https://www.bankier.pl/wiadomosc/Informacja-o-zamiarze-nabycia-akcji-spolki-GINO-ROSSI-S-A-w-drodze-przymusowego-wykupu-7704403.html
+20190930,gpre,6.90 # wezwanie Globalworth po 6,90 zł, wykup sądowy NL 1,60 EUR + odsetki (2019) https://forsal.pl/artykuly/1428203,globalwort-poland-re-cena-przymusowego-wykupu-ustalona-na-16-euro-za-akcje.html
+20191031,pcm,23.75 # wezwanie i przymusowy wykup PKO Leasing po 23,75 zł (24.06.2019) https://www.money.pl/gielda/pko-leasing-ponownie-oglosil-wezwanie-na-akcje-pcm-po-23-75-zl-na-akcje-6371618754135682a.html
+20191101,ideon,0.00 # brak danych: upadłość układowa 2013, zawieszona od 2016/2019, przyczyny wykluczenia nie znaleziono https://www.bankier.pl/wiadomosc/Sad-oglosil-upadlosc-Ideonu-i-zatwierdzil-uklad-z-wierzycielami-2929228.html
+20191113,alchemia,4.80 # przymusowy wykup Impexmetal po 4,80 zł (05.06.2019) https://www.bankier.pl/wiadomosc/ALCHEMIA-Informacja-nt-ogloszenia-o-przymusowym-wykupie-akcji-spolki-Alchemia-S-A-7680758.html
+20191113,impexmet,4.25 # przymusowy wykup Boryszew po 4,25 zł (09.08.2019) https://www.bankier.pl/wiadomosc/IMPEXMET-Ogloszenie-o-przymusowym-wykupie-akcji-spolki-Impexmetal-S-A-7718219.html
+20191126,pfleider,26.60 # wezwanie i przymusowy wykup Volantis Bidco po 26,60 zł (IX 2019) https://www.biznesradar.pl/a/83182,przeglad-informacji-ze-spolek-2019-09-16
+20191129,wilbo,0.00 # wykluczenie decyzją KNF (kara 500 tys. zł za obowiązki informacyjne), upadłość układowa 2016 https://www.parkiet.com/firmy/art20066781-srogie-kary-knf
+20191205,calatrava,0.00 # wykluczenie decyzją KNF (kara 700 tys. zł za raporty 2012-2014) https://www.money.pl/gielda/wiadomosci/artykul/knf-nalozyla-na-calatrava-capital-700-tys-zl,116,0,2263412.html
+20191206,abcdata,1.44 # wezwanie ALSO i MCI po 1,44 zł (2019), przymusowego wykupu nie znaleziono https://www.santander.pl//_file/Biuro_maklerske/wezwania/abcdata_wezwanie_zmiana.pdf
+20191209,budopol,0.00 # brak danych: upadłość układowa, zawieszona od 2017, przyczyny wykluczenia nie znaleziono https://www.bankier.pl/gielda/notowania/akcje/BUDOPOL/podstawowe-dane
+20191213,newworldr,0.00 # brak danych: zawieszona od 2016, wykluczenie 13.12.2019, przyczyny nie podano https://www.money.pl/gielda/gpw-wykluczyla-akcje-nwr-z-obrotu-od-13-grudnia-6453161920321665a.html
+20200203,redwood,0.00 # upadłość, wycofanie 01.02.2020 uchwałą GPW 61/2020 https://www.parkiet.com/komunikaty-espi/art26932821-redwood-holding-s-a-otrzymanie-uchwaly-kdpw-w-sprawie-wrejestrowania-akcji-spolki
+20200311,chemos,0.00 # upadłość (postanowienie VII 2019), wykluczenie 2020 https://www.bankier.pl/wiadomosc/CHEMOSERVIS-DWORY-S-A-Otrzymanie-postanowienia-o-ogloszeniu-upadlosci-Emitenta-7706141.html
+20200409,vantage,3.70 # przymusowy wykup Fedha po 3,70 zł (VI 2017) https://www.biznesradar.pl/a/21232,fedha-oglosila-przymusowy-wykup-3-38-mln-akcji-vantage-po-3-7-zl-sztuka
+20200414,arcus,2.34 # wezwanie MMR Invest po 2,34 zł (X-XI 2019), wycofanie 14.04.2020, kurs przed wycofaniem 1,20 zł https://www.marketscreener.com/quote/stock/ARCUS-S-A-11193897/news/MMR-Invest-SA-made-a-tender-offer-to-acquire-the-remaining-34-43-stake-in-Arcus-S-A--34132966
+20200414,essystem,3.50 # wezwanie i przymusowy wykup Glamox po 3,50 zł (14.01.2020) https://www.biznesradar.pl/a/86182,glamox-oglosil-przymusowy-wykup-akcji-es-system
+20200604,orion,8.30 # przymusowy wykup po 8,30 zł (02.01.2020) https://www.biznesradar.pl/a/86017,przeglad-informacji-ze-spolek-2019-12-27
+20200608,cubeitg,0.00 # brak danych: restrukturyzacja (sanacja umorzona), przyczyny wykluczenia nie znaleziono https://www.biznesradar.pl/a/56199,sad-umorzyl-postepowanie-sanacyjne-cube-itg
+20200611,indykpol,65.00 # przymusowy wykup Rolmex po 65 zł (18.12.2019) https://www.money.pl/gielda/rolmex-oglosil-przymusowy-wykup-21-3-akcji-indykpolu-po-65-zl-za-akcje-6456226545170049a.html
+20200618,konsstali,26.00 # przymusowy wykup po 26 zł (09.01.2020) https://www.parkiet.com/komunikaty-espi/art27419051-konsorcjum-stali-s-a-ogloszenie-zadania-przymusowego-wykupu-akcji-spolki
+20200626,orbis,115.00 # wezwanie AccorInvest po 115 zł, przymusowy wykup 15.04.2020 (cena niepotwierdzona) https://forsal.pl/artykuly/1468367,gpw-zawiesila-obrot-akcjami-orbisu-od-9-kwietnia-br.html
+20200715,baltona,6.95 # przymusowy wykup PPL po 6,95 zł (IV 2020) https://www.money.pl/gielda/ppl-oglosil-squeeze-out-339-496-akcji-baltony-notowania-na-gpw-zawieszone-6495159845136002a.html
+20200721,ergis,3.88 # przymusowy wykup Finergis po 3,88 zł (XII 2019) https://www.money.pl/gielda/finergis-investments-i-m-gorski-oglosili-przymusowy-wykup-7-49-akcji-ergisu-6456224088024705a.html
+20200727,bscdruk,40.50 # przymusowy wykup AR Packaging po 40,50 zł (30.04.2020) https://comparic.pl/ar-packaging-oglosil-squeeze-out-183-akcji-bsc-do-notowania-na-gpw-zawieszone/
+20200728,jhmdev,1.64 # przymusowy wykup Mirbud po 1,64 zł (XII 2019) https://www.money.pl/gielda/mirbud-planuje-oglosic-skup-akcji-jhm-development-po-1-6-zl-szt-6372024254482050a.html
+20200914,morizon,1.97 # wezwanie Ringier Axel Springer po 1,97 zł (III-IV 2020) https://www.parkiet.com/technologie/art19938781-axel-springer-na-internetowych-zakupach-wzywa-na-akcje-mzn-property
+20201012,stelmet,9.04 # przymusowy wykup S. Bieńkowski po 9,04 zł (03.08.2020) https://www.bankier.pl/wiadomosc/STELMET-S-A-Ogloszenie-przymusowego-wykupu-akcji-Spolki-7934897.html
+20201012,wadex,6.98 # przymusowy wykup po 6,98 zł (14.08.2020) https://www.parkiet.com/komunikaty-espi/art27349891-wadex-s-a-ogloszenie-przymusowego-wykupu-akcji-spolki
+20201019,atm,12.00 # przymusowy wykup MCI.PV FIZ po 12 zł (VII 2020) https://www.parkiet.com/technologie/art19826841-mci-oglosila-przymusowy-wykup-w-atm-eggink-zazadam-wyrownania
+20201109,drop,0.00 # brak danych: przyczyny wycofania 09.11.2020 nie znaleziono https://www.bankier.pl/gielda/notowania/akcje/DROP/kalendarium
+20201127,mediatel,0.00 # brak danych: zawieszona od 2017 za brak raportów, przyczyny wykluczenia nie znaleziono https://www.biznesradar.pl/a/20913,knf-zada-zawieszenia-notowan-mediatela-od-9-czerwca
+20201203,krezus,0.00 # wykluczenie decyzją KNF za brak raportów okresowych, wycofanie uchwałą GPW 25.11.2020 https://bank.pl/knf-wykluczy-akcje-krezusa-z-obrotu-na-gpw-500-tys-zl-kary-dla-spolki/
+20201228,nortcoast,14.92 # wezwanie delistingowe Lactalis i Castelli po 14,92 zł (2020) https://www.biznesradar.pl/a/88642,gruppo-lactalis-italia-i-castelli-polska-oglaszaja-wezwanie-na-834-539-akcji-north-coast
+20201228,scopak,0.00 # brak danych: zawieszona (lista alertów), przyczyny wykluczenia nie znaleziono https://bank.pl/?p=308212
+20210104,ideabank,0.00 # przymusowa restrukturyzacja BFG, umorzenie akcji, wykluczenie 31.12.2020 https://www.bankier.pl/wiadomosc/GPW-wykluczyla-z-obrotu-na-glownym-rynku-akcje-Idea-Banku-8029926.html
+20210225,elemental,2.42 # wezwanie i przymusowy wykup po 2,42 zł (23.12.2020) https://inwestycje.pl/gielda/akcjonariusze-elemental-holding-oglosili-squeeze-out-437-akcji-spolki/
+20210308,nowagala,1.00 # przymusowy wykup Cerrad po 1 zł (21.12.2020) https://www.parkiet.com/komunikaty-espi/art27213861-nowagala-ogloszenie-zamiaru-przymusowego-wykupu-akcji-spolki-i-zawieszenie-notowan
+20210406,play,39.00 # przymusowy wykup Iliad po 39 zł (23.12.2020) https://www.bankier.pl/wiadomosc/PLAY-COMMUNICATIONS-S-A-Przymusowy-wykup-akcji-Play-Communications-SA-i-zawieszenie-obrotu-akcjami-Spolki-8024810.html
+20210409,elbudowa,0.00 # upadłość (prawomocna 08.10.2020), wycofanie 09.04.2021 https://www.bankier.pl/wiadomosc/Akcje-Elektrobudowy-znikna-z-GPW-8085541.html
+20210412,awbud,1.08 # przymusowy wykup Maji po 1,08 zł (II 2021) https://www.bankier.pl/gielda/notowania/akcje/AWBUD/wiadomosci
+20210413,kania,0.00 # upadłość, wycofanie 13.04.2021 uchwałą GPW 379/2021 https://www.parkiet.com/komunikaty-espi/art27029991-kania-uchwala-zarzadu-gpw-w-sprawie-wycofania-akcji-spolki-z-obrotu
+20210429,pgo,1.25 # wezwanie delistingowe TDJ po 1,25 zł (XII 2020 - I 2021), cena przymusowego wykupu niepotwierdzona, kurs przed wycofaniem 1,445 zł https://www.money.pl/gielda/tdj-oglosil-wezwanie-na-31-32-akcji-pgo-po-1-25-zl-szt-wycofa-spolke-z-gpw-6584348609631873a.html
+20210506,fenghua,0.00 # brak danych: zawieszona od 2019 za brak raportów, wykluczenie 06.05.2021 razem z Peixin https://bank.pl/?p=283976
+20210506,jjauto,0.00 # brak danych: zawieszona od 2019 za brak raportów, wykluczenie 06.05.2021 razem z Peixin https://bank.pl/?p=283976
+20210506,peixin,0.00 # wykluczenie uchwałą GPW 469/2021 za brak raportów, zawieszona od 2019 https://www.gpw.pl/pub/GPW/uchwaly/2021/469_2021.pdf
+20210528,impel,13.05 # przymusowy wykup po 13,05 zł (III 2021) https://www.bankier.pl/wiadomosc/Informacje-na-temat-przymusowego-wykupu-akcji-IMPEL-S-A-8067770.html
+20210611,talanx,138.74 # wezwanie delistingowe HDI po 138,74 zł (I-II 2021), dalej notowana we Frankfurcie https://inwestycje.pl/gielda/hdi-oglosilo-wezwanie-na-003-akcji-talanx-po-13874-zl-za-szt/
+20210624,kruszwica,66.30 # wezwanie Bunge po 66,30 zł, przymusowy wykup 04.03.2021 (cena nie niższa niż w wezwaniu, niepotwierdzona) https://www.marketscreener.com/quote/stock/ZAKLADY-TLUSZCZOWE-KRUSZW-11194003/news/Zaklady-Tluszczowe-Kruszwica-S-A-Receipt-of-the-notification-on-the-exercise-of-the-compulsory-buy-32703449
+20210629,pemanager,18.70 # połączenie z MCI Capital: 1 akcja MCI (zamknięcie 18,70 zł 18.06.2021) https://comparic.pl/mci-capital-polaczylo-sie-z-private-equity-managers/
+20210902,bik,22.30 # przymusowy wykup po 22,30 zł (12.05.2021) https://www.parkiet.com/komunikaty-espi/art27101441-biuro-inwestycji-kapitalowych-s-a-zawieszenie-obrotu-akcjami-emitenta
+20210909,pragmafa,24.50 # wezwanie delistingowe Polish Enterprise Funds po 24,50 zł za akcję na okaziciela (2021) https://www.bankier.pl/wiadomosc/Polish-Enterprise-Funds-wzywa-do-sprzedazy-100-proc-akcji-spolki-PragmaGO-BM-PKO-BP-8009531.html
+20210910,polnord,3.55 # wezwanie i przymusowy wykup Cordia po 3,55 zł (23.02.2021) https://comparic.pl/cordia-oglosila-squeeze-out-372-akcji-polnordu-po-355-zl-za-sztuke/
+20211001,jwconstr,3.70 # cena od użytkownika 2026-12-15 (wycofanie uchwałą WZ, zgoda KNF IX 2021) https://bank.pl/?p=384594
+20211217,prairie,0.605 # zmiana nazwy na GreenX Metals z nowym ISIN AU0000198939 (1:1), pierwsze zamknięcie GRX 17.12.2021 https://www.gpw.pl/pub/GPW/uchwaly/2021/1290_2021_EN.pdf
+20220103,netia,7.00 # cena od użytkownika 2026-12-15 (zaproszenie Cyfrowego Polsatu po 7 zł VII 2021) https://www.bankier.pl/wiadomosc/Zaproszenie-do-skladania-ofert-sprzedazy-akcji-Netia-S-A-8139630.html
+20220125,pgssoft,18.00 # wezwanie Xebia po 18 zł (IX 2021), zapowiedziany przymusowy wykup (cena niepotwierdzona) https://forsal.pl/biznes/aktualnosci/artykuly/8253829,xebia-group-podniosla-cene-w-wezwaniu-na-akcje-pgs-software-do-18-zl-za-szt.html
+20220204,radpol,3.00 # wezwanie THC po 3,00 zł (VI-X 2021), wycofanie 04.02.2022, kurs przed wycofaniem 1,925 zł https://www.aliorbank.pl/dam/jcr:17b3b91c-adf3-48b6-8ffd-47aa57e31bbf/wezwanie_radpol-19.08.21.pdf
+20220222,provident,8.25 # wezwanie delistingowe IPF po 8,25 zł (IX-X 2021), dalej notowana w Londynie https://www.aliorbank.pl/dam/jcr:ad360e90-00f8-42ba-b5f8-cef64ab7ca94/ipf_provident_wezwanie.pdf
+20220311,mediacap,3.50 # przymusowy wykup po 3,50 zł (04.01.2022) https://www.bankier.pl/wiadomosc/MEDIACAP-S-A-Ogloszenie-przymusowego-wykupu-akcji-Spolki-8241020.html
+20220325,simple,13.01 # przymusowy wykup TSS Europe po 13,01 zł (11.01.2022) https://www.money.pl/gielda/tss-europe-wzywa-do-sprzedazy-100-akcji-simple-po-13-01-zl-za-akcje-6584808177514113a.html
+20220408,auga,2.38 # wezwanie delistingowe Baltic Champs po 2,38 zł (X-XI 2021), dalej notowana w Wilnie https://www.stockwatch.pl/komunikaty-spolek/auga,wezwanie-na-sprzedaz-akcji-2021-12-02,espi,20211202_173928_0000234580
+20220408,pbkm,104.41 # przymusowy wykup Vita 34 i AOC Health po 104,41 zł (XII 2021) https://inwestycje.pl/gielda/gpw-zdecydowala-o-wycofaniu-akcji-pbkm-z-obrotu-od-8-kwietnia/
+20220419,plastbox,2.70 # przymusowy wykup po 2,70 zł (07.02.2022) https://www.money.pl/gielda/komunikaty/6732956501145217.html
+20220428,ronson,2.51 # przymusowy wykup Amos Luzon po 2,51 zł (17.02.2022) https://rzmlaw.com/en/rymarz-zdort-assists-ronson-development-in-a-squeeze-out-of-its-shares/
+20220527,i2dev,11.50 # wezwanie i przymusowy wykup po 11,50 zł (2022) https://comparic.pl/akcjonariusze-strony-porozumienia-oglosili-squeeze-out-i2-development-po-115-zl-za-akcje/
+20220614,swissmed,10.94 # wezwanie delistingowe Lux Med po 10,94 zł (II-III 2022) https://forsal.pl/biznes/aktualnosci/artykuly/8332535,lux-med-oglosil-wezwanie-na-208-mln-akcji-swissmed-centrum-zdrowia-po-1094-zl-za-szt.html
+20220705,kbdom,0.00 # upadłość (postanowienie X 2021), wykluczenie 2022 https://www.bankier.pl/wiadomosc/KORPORACJA-BUDOWLANA-DOM-SA-Postanowienie-o-ogloszeniu-upadlosci-Emitenta-8206021.html
+20220729,procad,2.50 # wezwanie Heart po 2,10 zł, przymusowy wykup po 2,50 zł (05.07.2022) https://inwestorzy.procad.pl/static/data/2022/08/Raport-biezacy-nr-16-na-2022-Informacja-o-zamiarze-nabycia-akcji-emitenta-w-drodze-przymusowego-wykupu.pdf
+20220812,lotos,80.60 # połączenie z PKN Orlen: 1,075 akcji PKN (zamknięcie 74,98 zł 28.07.2022) https://www.orlen.pl/en/about-the-company/media/press-releases/archive/2022/June-2022/PKN-ORLEN-and-Grupa-LOTOS-in-final-straight-for-merger
+20220915,interferi,8.71 # przymusowy wykup Polski Holding Hotelowy po 8,71 zł (V 2022) https://www.parkiet.com/komunikaty-espi/art36326421-interferie-s-a-ogloszenie-zamiaru-przymusowego-wykupu-akcji-spolki-i-zawieszenie-notowan
+20220923,masterpha,6.10 # przymusowy wykup po 6,10 zł (07.07.2022) https://inwestycje.pl/gielda/master-pharm-oglosil-przymusowy-wykup-pozostalych-187-akcji-po-61-zl-za-sztuke/
+20221003,getinoble,0.00 # przymusowa restrukturyzacja BFG, umorzenie akcji, wykluczenie 30.09.2022 https://www.gpw.pl/pub/GPW/uchwaly/2022/891_2022.pdf
+20221017,ursus,0.00 # upadłość, wycofanie 15.10.2022 https://www.parkiet.com/firmy/art37216871-ursus-schodzi-z-parkietu
+20221118,pgnig,5.14 # połączenie z PKN Orlen: 0,0925 akcji PKN (zamknięcie 55,54 zł 28.10.2022) https://www.orlen.pl/en/investor-relations/reports-and-publications/regulatory-announcements/2022/03/Regulatory-announcement-no-37-2022
+20221128,itmtrade,0.00 # likwidacja, oddalenie wniosku o upadłość, wycofanie 27.11.2022 https://www.bankier.pl/wiadomosc/INTERMA-TRADE-S-A-w-likwidacji-Wycofanie-akcji-Emitenta-z-obrotu-na-Glownym-Rynku-GPW-8445186.html
+20221209,krec,23.00 # wezwanie Sibelco po 23 zł (2022), wycofanie uchwałą NWZ, cena wykupu niepotwierdzona https://www.biznesradar.pl/a/108343,sibelco-oglasza-wezwanie-na-100-akcji-krynicki-recykling
+20221227,drewex,0.00 # wykluczenie decyzją KNF (kary za raporty 2016) uchwałą GPW 1190/2022, wniosek o upadłość, bez wezwania https://www.money.pl/gielda/komunikaty/6848421919139457.html
+20230203,openfin,0.00 # upadłość, wycofanie z obrotu 03.02.2023 https://www.parkiet.com/komunikaty-espi/art37857681-open-finance-s-a-wycofanie-akcji-emitenta-z-obrotu-na-rynku-regulowanym
+20230306,atlasest,2.30 # wezwanie delistingowe Fragiolig po 2,30 zł (2022), kurs przed wycofaniem 1,25 zł https://comparic.pl/fragiolig-holdings-nabedzie-23-mln-akcji-atlas-estates-w-wyniku-wezwania/
+20230306,zpue,390.00 # cena od użytkownika 2026-12-15 (wezwania 2021 i oferty Koronea) https://www.gpw.pl/pub/GPW/uchwaly/2023/185_2023.pdf
+20230406,zywiec,486.12 # wezwanie i przymusowy wykup Heineken po 486,12 zł (19.01.2023) https://www.bankier.pl/wiadomosc/Heineken-International-B-V-oglasza-przymusowy-wykup-akcji-Zywca-8472600.html
+20230524,cnt,22.50 # skup akcji własnych przed wycofaniem po 22,50 zł (VI 2022), zgoda KNF 2023, kurs przed wycofaniem 13,20 zł https://www.parkiet.com/komunikaty-espi/art36590941-cnt-s-a-ogloszenie-oferty-zakupu-akcji-spolki
+20230609,txm,0.00 # upadłość (prawomocna 07.12.2022), wycofanie 2023 https://www.parkiet.com/komunikaty-espi/art37806851-txm-s-a-uprawomocnienie-sie-postanowienia-o-ogloszeniu-upadlosci-txm-s-a
+20230620,berling,7.00 # przymusowy wykup po 7 zł (17.03.2023) https://wbj.pl/berling-shareholders-announce-compulsory-buyout-of-company-shares/post/137610
+20230801,arteria,8.91 # przymusowy wykup Investcamp po 8,91 zł (27.04.2023) https://www.parkiet.com/komunikaty-espi/art38380111-arteria-s-a-zadanie-dotyczace-przymusowego-wykupu-akcji-arteria-sa
+20230908,suwary,32.20 # wezwanie delistingowe Plast-Box po 32,20 zł (II-III 2023) https://www.bankier.pl/wiadomosc/Wezwanie-do-zapisywania-sie-na-sprzedaz-akcji-SUWARY-S-A-8496255.html
+20230925,cpgroup,0.00 # brak danych: zgoda KNF na wycofanie 15.09.2023, ceny wezwania delistingowego nie znaleziono (wezwanie Townsend 2019 po 5,84 zł) https://intranet.knf.gov.pl/knf/pl/komponenty/img/Komunikat_KNF_15_9_2023_83870.pdf
+20231113,sleepzag,0.00 # brak danych: wykluczenie 13.11.2023, przyczyny nie znaleziono https://www.bankier.pl/gielda/notowania/akcje/SLEEPZAG/akcjonariat
+20231128,alumetal,82.00 # przymusowy wykup Hydro po 82 zł (dzień wykupu 08.08.2023) https://hydro.com/en/media/news/2023/hydro-increases-price-in-tender-offer-for-alumetal-to-pln-82.00-per-share
+20240118,elzab,2.11 # połączenie z Comp: 0,0302 akcji Comp (zamknięcie 70,00 zł 15.12.2023) https://www.comp.com.pl/wp-content/uploads/2023/11/2023-11-30_COMP_ELZAB-dokument-wylaczeniowy.pdf
+20240207,stsholding,24.80 # przymusowy wykup Entain po 24,80 zł (10.10.2023) https://inwestycje.pl/gielda/entain-holding-oglosil-przumusowy-wykup-072-akcji-sts-holding-po-2480-zl-akcje/
+20240209,solar,5.50 # wezwanie delistingowe po 5,50 zł (VII-VIII 2023), kurs przed wycofaniem 2,80 zł https://www.parkiet.com/handel-i-konsumpcja/art38692751-wezwanie-na-solar-company-ogloszone
+20240212,pcguard,0.00 # brak danych: zawieszona od 2017, wykluczenie uchwałą GPW 154/2024, przyczyny nie podano https://www.gpw.pl/pub/GPW/uchwaly/2024/154_2024.pdf
+20240306,ciech,54.25 # przymusowy wykup KI Chemistry po 54,25 zł (17.11.2023) https://www.bankier.pl/wiadomosc/KI-Chemistry-oglasza-przymusowy-wykup-akcji-Ciechu-8641500.html
+20240328,primetech,1.45 # wezwanie delistingowe Famur po 1,45 zł (2019-2020), zgoda KNF na wycofanie dopiero 2024, kurs przed wycofaniem 0,27 zł https://www.biznesradar.pl/a/92208,famur-wzywa-do-sprzedazy-akcji-primetech
+20240605,tim,50.69 # przymusowy wykup Würth po 50,69 zł (07.03.2024) https://forsal.pl/finanse/gielda/artykuly/9447341,gpw-zawiesila-notowania-akcjami-tim-w-zwiazku-ze-squeezeoutem.html
+20240617,baholding,0.00 # upadłość British Automotive Holding, wycofanie 17.06.2024 https://www.gpw.pl/pub/GPW/uchwaly/2024/725_2024.pdf
+20241108,wojas,8.20 # wezwanie AW Invest i przymusowy wykup po 8,20 zł (2024) https://www.parkiet.com/handel-i-konsumpcja/art40788601-siec-sklepow-z-obuwiem-wychodzi-z-gpw-nie-ona-pierwsza-i-nie-ostatnia
+20241125,oex,54.00 # wezwanie po 54 zł i przymusowy wykup (VIII 2024) https://www.parkiet.com/handel-i-konsumpcja/art40271791-kolejna-spolka-wyjdzie-z-gieldy-bedzie-wezwanie
+20241205,sescom,77.83 # przymusowy wykup 20.06.2024, 77,83 zł wg komunikatu spółki (niepotwierdzona) https://kdpw.pl/uploads/documents/onp/2024/onpr-2024-4-przymusowy-wykup-sescom.pdf
+20250109,ferrum,4.40 # przymusowy wykup po 4,40 zł (IX 2024) https://www.parkiet.com/komunikaty-espi/art41147251-ferrum-sa-informacja-o-zamiarze-nabycia-akcji-ferrum-s-a-w-drodze-przymusowego-wykupu
+20250221,drozapol,4.10 # wezwanie delistingowe po 4,10 zł (2024) https://www.biznesradar.pl/a/128436,drozapol-profil-wzywa-do-sprzedazy-akcji-proponuje-4-1-zl-za-akcje
+20250314,ovostar,70.00 # wezwanie i przymusowy wykup po 70 zł (2024) https://www.parkiet.com/handel-i-konsumpcja/art40419581-jest-wezwanie-na-ukrainski-ovostar-bedzie-delisting
+20250326,comarch,332.20 # przymusowy wykup po 332,20 zł (04.12.2024) https://www.bankier.pl/wiadomosc/Akcjonariusze-Comarch-oglosili-przymusowy-wykup-akcji-spolki-opis-8853364.html
+20250429,hminwest,48.50 # wezwanie Piotra Hofmana po 48,50 zł (X 2024), potem wycofanie na podstawie art. 91 https://www.parkiet.com/komunikaty-espi/art41407561-hm-inwest-spolka-akcyjna-stanowisko-zarzadu-spolki-dotyczace-wezwania
+20250430,hollywood,1.00 # przymusowy wykup po 1 zł (IX 2019) https://www.money.pl/gielda/przymusowy-wykup-akcji-hollywood-zostal-rozliczony-6427568471746690a.html
+20250707,kredytin,17.69 # połączenie z BEST: 0,67537 akcji BEST (zamknięcie 26,20 zł 26.03.2025) https://www.biznesradar.pl/a/133146,best-przejmie-majatek-kredyt-inkaso-w-zamian-za-akcje-nowej-emisji
+20250715,laboprint,15.50 # wezwanie i przymusowy wykup po 15,50 zł (IV 2025) https://kdpw.pl/uploads/documents/onp/2025/onpr-2025-1-przymusowy-wykup-labo-print.pdf
+20250718,winvest,0.00 # wykluczenie decyzją KNF (2024), wykluczenie z obrotu 18.07.2025 https://www.money.pl/gielda/komunikaty/7178278644734081.html
+20250722,rafako,0.00 # upadłość, wycofanie z obrotu 22.07.2025 https://www.parkiet.com/firmy/art42730791-dzis-rafako-zegna-sie-z-gielda-co-zrobic-z-akcjami
+20250808,emcinsmed,11.00 # wezwanie Penta po 11 zł (II 2025), przymusowy wykup (cena nie niższa niż w wezwaniu, niepotwierdzona) https://www.parkiet.com/medycyna-i-zdrowie/art41908811-klamka-zapadla-kolejna-duza-spolka-pozegna-sie-z-gielda
+20250812,lark,0.00 # brak danych: kurator ustanowiony przez sąd 2023, przyczyny wykluczenia nie znaleziono https://rejestr.io/krs/11784/lark-pl
+20251125,gigroup,2.16 # przymusowy wykup Gi Group Holding po 2,16 zł (30.07.2025) https://www.bankier.pl/wiadomosc/GI-GROUP-POLAND-S-A-Ogloszenie-przymusowego-wykupu-akcji-Spolki-8983430.html
+20251201,braster,0.00 # brak danych: przyspieszone postępowanie układowe i wniosek o upadłość, zawieszona od 2023, przyczyny wykluczenia nie potwierdzono https://www.biznesradar.pl/a/89919,sad-otworzyl-przyspieszone-postepowanie-ukladowe-braster
+20251222,yolo,0.00 # wykluczenie uchwałą GPW 1595/2025, wnioski o sanację i upadłość z 2022, przyczyny nie potwierdzono https://www.gpw.pl/pub/GPW/uchwaly/2025/1595_2025.pdf
+20260310,serinus,0.17 # przejęcie Xtellus (układ na Jersey) za 0,034 GBP = ok. 0,17 zł (2025) https://www.parkiet.com/surowce-i-paliwa/art42006101-ogromna-przecena-akcji-serinusa
+20260408,sadovaya,0.00 # brak danych: zawieszona od 2018, przyczyny wykluczenia nie znaleziono https://www.biznesradar.pl/a/6306,gpw-wznowi-obrot-akcjami-sadovaya-group-od-czwartku
+20260505,vistal,0.00 # upadłość, wykluczenie uchwałą GPW 578/2026 https://www.gpw.pl/pub/GPW/uchwaly/2026/578_2026.pdf
+20260507,brand24,60.00 # przymusowy wykup Prowly po 60 zł (II 2026) https://www.bankier.pl/wiadomosc/BRAND24-S-A-Ogloszenie-przymusowego-wykupu-akcji-Spolki-9080062.html
+20260708,grenevia,3.30 # przymusowy wykup TDJ po 3,30 zł (13.03.2026) https://www.bankier.pl/wiadomosc/TDJ-Equity-I-oglasza-przymusowy-wykup-akcji-Grenevii-9095605.html
+20260731,moj,0.00 # brak danych: wycofanie po decyzji KNF 24.07.2026, wezwania ani wykupu nie znaleziono https://www.gpw.pl/pub/GPW/uchwaly/2026/1124_2026.pdf
+20260915,shoper,43.00 # połączenie z cyber_Folks: 0,2281 akcji CF (zamknięcie 188,50 zł 22.07.2026) https://www.parkiet.com/technologie/art45081901-cyber-folks-i-shoper-polaczone-jednorozec-juz-oficjalnie

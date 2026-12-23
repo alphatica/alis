@@ -1,5 +1,7 @@
 package com.alphatica.alis.trading.datamining.betterexits;
 
+import com.alphatica.alis.data.market.Delisting;
+import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.time.Time;
@@ -47,7 +49,8 @@ final class SimulatedAccount {
 		Iterator<SellInfo> iterator = pendingSells.iterator();
 		while (iterator.hasNext()) {
 			SellInfo info = iterator.next();
-			TimeMarketData marketNow = marketData.getMarket(info.marketName()).getAt(time);
+			Market market = marketData.getMarket(info.marketName(), time);
+			TimeMarketData marketNow = market == null ? null : market.getAt(time);
 			if (marketNow == null) {
 				continue;
 			}
@@ -67,6 +70,22 @@ final class SimulatedAccount {
 			accountAction.actionType().doOnAccount(time, account);
 			recordClosedPosition(accountAction, closedMarkets);
 		}
+		return closedMarkets;
+	}
+
+	Set<MarketName> processDelistings(List<Delisting> delistings, Time time) throws AccountActionException {
+		if (delistings.isEmpty()) {
+			return Set.of();
+		}
+		Set<MarketName> closedMarkets = new HashSet<>();
+		for (Trade trade : account.processDelistings(delistings, time)) {
+			closedMarkets.add(trade.marketName());
+		}
+		Set<MarketName> delistedMarkets = new HashSet<>();
+		for (Delisting delisting : delistings) {
+			delistedMarkets.add(delisting.market());
+		}
+		pendingSells.removeIf(sell -> delistedMarkets.contains(sell.marketName()));
 		return closedMarkets;
 	}
 

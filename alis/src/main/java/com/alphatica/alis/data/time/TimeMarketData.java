@@ -18,23 +18,25 @@ public class TimeMarketData {
 	private final MarketType marketType;
 	private final Time time;
 	private final List<FloatArraySlice> slices;
+	private final int[] times;
 	private final float[][] columns;
 	private final int row;
 
 	public TimeMarketData(MarketName marketName, MarketType marketType, Time time, List<FloatArraySlice> data) {
-		this(marketName, marketType, time, data, null, 0);
+		this(marketName, marketType, time, data, null, null, 0);
 	}
 
-	public TimeMarketData(MarketName marketName, MarketType marketType, Time time, float[][] columns, int row) {
-		this(marketName, marketType, time, null, columns, row);
+	public TimeMarketData(MarketName marketName, MarketType marketType, int[] times, float[][] columns, int row) {
+		this(marketName, marketType, new Time(times[times.length - 1 - row]), null, times, columns, row);
 	}
 
 	private TimeMarketData(MarketName marketName, MarketType marketType, Time time, List<FloatArraySlice> slices,
-						   float[][] columns, int row) {
+						   int[] times, float[][] columns, int row) {
 		this.marketName = marketName;
 		this.marketType = marketType;
 		this.time = time;
 		this.slices = slices;
+		this.times = times;
 		this.columns = columns;
 		this.row = row;
 	}
@@ -49,6 +51,20 @@ public class TimeMarketData {
 
 	public Time getTime() {
 		return time;
+	}
+
+	public Time getTime(int index) {
+		if (index == 0) {
+			return time;
+		}
+		if (times == null) {
+			throw new UnsupportedOperationException("No session times for " + marketName);
+		}
+		int size = times.length - row;
+		if (index < 0 || index >= size) {
+			throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+		}
+		return new Time(times[size - 1 - index]);
 	}
 
 	public float getData(Layer layer, int index) {

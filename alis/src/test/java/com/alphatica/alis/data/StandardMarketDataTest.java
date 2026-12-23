@@ -2,20 +2,25 @@ package com.alphatica.alis.data;
 
 import com.alphatica.alis.data.layer.Layer;
 import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.market.MarketType;
 import com.alphatica.alis.data.market.SnapshotCursor;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
 import com.alphatica.alis.data.time.TimeMarketDataSet;
+import com.alphatica.alis.tools.data.TestData;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import static com.alphatica.alis.data.layer.Layer.CLOSE;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 
 class StandardMarketDataTest {
 
@@ -30,6 +35,22 @@ class StandardMarketDataTest {
 				C, market(C, new int[]{20200106}, new float[]{30}),
 				A, market(A, new int[]{20200102, 20200103, 20200106}, new float[]{1, 2, 3}),
 				B, market(B, new int[]{20200103, 20200105}, new float[]{10, 20})));
+	}
+
+	@Test
+	void shouldOwnAndInvalidateSnapshotCache() {
+		Market market = new TestData("test_market").listMarkets(m -> true).getFirst();
+		StandardMarketData marketData = marketDataWith(market);
+		Time time = new Time(10);
+
+		var firstSnapshot = marketData.cachedSnapshotAt(time);
+		assertSame(firstSnapshot, marketData.cachedSnapshotAt(time));
+
+		StandardMarketData otherMarketData = marketDataWith(market);
+		assertNotSame(firstSnapshot, otherMarketData.cachedSnapshotAt(time));
+
+		marketData.addMarkets(Map.of(market.getName(), market));
+		assertNotSame(firstSnapshot, marketData.cachedSnapshotAt(time));
 	}
 
 	@Test
@@ -73,6 +94,25 @@ class StandardMarketDataTest {
 				describe(snapshot.listAllKnownMarkets(m -> true)));
 		assertEquals(7, snapshot.get(d).getData(CLOSE, 0));
 		assertEquals(10, snapshot.get(B).getData(CLOSE, 0));
+	}
+
+	@Test
+	void shouldExcludeRemovedMarketsFromSnapshots() {
+		assertEquals(1, data.removeMarkets(Set.of(B, new MarketName("x"))));
+
+		Time time = new Time(20200105);
+		List<String> expected = List.of("a@20200103=2.0");
+		assertEquals(expected, describe(data.snapshotAt(time).listAllKnownMarkets(m -> true)));
+		assertEquals(expected, describe(data.snapshotCursor().at(time).listAllKnownMarkets(m -> true)));
+		assertEquals(expected, describe(data.cachedSnapshotAt(time).listAllKnownMarkets(m -> true)));
+		assertNull(data.snapshotAt(time).get(B));
+		assertEquals(List.of(new Time(20200102), new Time(20200103), new Time(20200106)), data.getTimes());
+	}
+
+	private static StandardMarketData marketDataWith(Market market) {
+		StandardMarketData marketData = new StandardMarketData();
+		marketData.addMarkets(Map.of(market.getName(), market));
+		return marketData;
 	}
 
 	private static List<String> describe(List<TimeMarketData> markets) {

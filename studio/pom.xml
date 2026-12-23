@@ -31,9 +31,10 @@
         </dependency>
 
         <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-simple</artifactId>
-            <version>2.0.17</version>
+            <!-- Javalin and Jetty log through SLF4J into the Log4j 2 log file (Apache-2.0) -->
+            <groupId>org.apache.logging.log4j</groupId>
+            <artifactId>log4j-slf4j2-impl</artifactId>
+            <version>2.26.1</version>
         </dependency>
 
         <dependency>

@@ -2,6 +2,7 @@ package com.alphatica.alis.examples.timing;
 
 import com.alphatica.alis.data.layer.Layer;
 import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.time.Time;
@@ -34,7 +35,8 @@ public class TimingCheck {
 		Time startTime = new Time(2000_01_01);
 		List<Time> times = data.getTimes().stream().filter(t -> !t.isBefore(startTime)).toList();
 		for(Time time: times) {
-			TimeMarketData marketNow = data.getMarket(market).getAt(time);
+			Market current = data.getMarket(market, time);
+			TimeMarketData marketNow = current == null ? null : current.getAt(time);
 			if (marketNow == null) {
 				continue;
 			}

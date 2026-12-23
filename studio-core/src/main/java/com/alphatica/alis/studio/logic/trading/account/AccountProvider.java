@@ -30,6 +30,14 @@ public class AccountProvider {
 		}
 	}
 
+	public static List<AccountActionCSVFacade.Row> getAccountRows() throws IOException {
+		try {
+			return AccountActionCSVFacade.readRows(ACCOUNT_FILE);
+		} catch (IllegalArgumentException | IllegalStateException e) {
+			throw new IOException("Invalid account file " + ACCOUNT_FILE + ": " + e.getMessage(), e);
+		}
+	}
+
 	public static void saveAction(AccountAction action) throws IOException, AccountActionException {
 		List<AccountAction> actions = getAccountActions();
 		if (!actions.isEmpty() && action.time().isBefore(actions.getLast().time())) {

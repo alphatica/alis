@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Properties>
+        <Property name="logDirectory">${sys:user.home}/Alphatica/logs</Property>
+    </Properties>
+    <Appenders>
+        <RollingFile name="File" filePattern="${logDirectory}/log_%d{yyyyMMdd}.txt">
+            <PatternLayout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%t] %c{1} - %msg%n%throwable"/>
+            <TimeBasedTriggeringPolicy/>
+            <DirectWriteRolloverStrategy/>
+        </RollingFile>
+        <Console name="Console" target="SYSTEM_ERR">
+            <PatternLayout pattern="[%t] %level %c - %msg%n%throwable"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <Logger name="io.javalin" level="info">
+            <AppenderRef ref="Console"/>
+        </Logger>
+        <Logger name="org.eclipse.jetty" level="info">
+            <AppenderRef ref="Console"/>
+        </Logger>
+        <Root level="info">
+            <AppenderRef ref="File"/>
+        </Root>
+    </Loggers>
+</Configuration>

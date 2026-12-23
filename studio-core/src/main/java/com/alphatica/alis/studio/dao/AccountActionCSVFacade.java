@@ -20,6 +20,9 @@ import static java.lang.String.format;
 
 public class AccountActionCSVFacade {
 
+	public record Row(String text, AccountAction action) {
+	}
+
 	private AccountActionCSVFacade() {
 	}
 
@@ -34,14 +37,28 @@ public class AccountActionCSVFacade {
 
 	public static List<AccountAction> readActions(Reader reader) throws IOException {
 		List<AccountAction> actions = new ArrayList<>(1024);
-		List<String> rows = IOUtils.readLines(reader);
-		for (String row : rows) {
+		readRows(reader).forEach(row -> actions.add(row.action()));
+		return actions;
+	}
+
+	public static List<Row> readRows(File file) throws IOException {
+		if (!file.exists()) {
+			return new ArrayList<>();
+		}
+		try (Reader reader = new InputStreamReader(Files.newInputStream(file.toPath()), Charset.defaultCharset())) {
+			return readRows(reader);
+		}
+	}
+
+	public static List<Row> readRows(Reader reader) throws IOException {
+		List<Row> result = new ArrayList<>(1024);
+		for (String row : IOUtils.readLines(reader)) {
 			String content = stripComment(row);
 			if (!content.isEmpty()) {
-				actions.add(AccountActionParser.fromCsv(content));
+				result.add(new Row(row, AccountActionParser.fromCsv(content)));
 			}
 		}
-		return actions;
+		return result;
 	}
 
 	// '#' starts a comment, either on its own line or after an action

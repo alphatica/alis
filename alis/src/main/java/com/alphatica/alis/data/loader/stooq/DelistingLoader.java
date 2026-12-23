@@ -1,5 +1,8 @@
 package com.alphatica.alis.data.loader.stooq;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.alphatica.alis.data.loader.DataProcessingException;
 import com.alphatica.alis.data.market.Delisting;
 import com.alphatica.alis.data.market.Market;
@@ -19,6 +22,7 @@ import static com.alphatica.alis.tools.java.NumberTools.assertNotNegative;
 
 final class DelistingLoader {
 
+	private static final Logger LOG = LogManager.getLogger(DelistingLoader.class);
 	static final String DELISTED_FILE = "delisted.csv";
 
 	private DelistingLoader() {
@@ -54,12 +58,14 @@ final class DelistingLoader {
 			Market market = marketData.getMarket(delisting.market());
 			if (market == null) {
 				System.err.printf("Warning: delisted market %s (%s) not found in data%n", delisting.market(), delisting.time());
+				LOG.warn("Delisted market {} ({}) not found in data", delisting.market(), delisting.time());
 				continue;
 			}
 			long quotesAfter = market.getTimes().stream().filter(time -> time.isAfter(delisting.time())).count();
 			if (quotesAfter > 0) {
 				System.err.printf("Warning: market %s has %d quotes after delisting on %s%n", delisting.market(), quotesAfter,
 						delisting.time());
+				LOG.warn("Market {} has {} quotes after delisting on {}", delisting.market(), quotesAfter, delisting.time());
 			}
 		}
 	}
@@ -75,7 +81,7 @@ final class DelistingLoader {
 		if (name.isEmpty()) {
 			throw new IllegalArgumentException("empty ticker");
 		}
-		return new Delisting(new MarketName(name), new Time(parseTime(time)), parsePrice(price));
+		return new Delisting(new MarketName(name), new Time(parseTime(time)), parseStooqPrice(price));
 	}
 
 	private static int parseTime(String time) {
@@ -86,7 +92,7 @@ final class DelistingLoader {
 		}
 	}
 
-	private static double parsePrice(String price) {
+	private static double parseStooqPrice(String price) {
 		double value;
 		try {
 			value = Double.parseDouble(price);

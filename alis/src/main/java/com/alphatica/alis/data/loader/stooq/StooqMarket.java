@@ -10,7 +10,6 @@ import com.alphatica.alis.data.time.TimeMarketData;
 import java.util.AbstractList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Objects;
 import java.util.RandomAccess;
 
 public class StooqMarket implements Market {
@@ -79,20 +78,7 @@ public class StooqMarket implements Market {
 		if (index < 0 || index >= times.length) {
 			return null;
 		}
-		return new TimeMarketData(name, marketType, new Time(times[index]), columns, times.length - 1 - index);
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) return true;
-		if (o == null || getClass() != o.getClass()) return false;
-		StooqMarket that = (StooqMarket) o;
-		return Objects.equals(name, that.name) && marketType == that.marketType;
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(name, marketType);
+		return new TimeMarketData(name, marketType, times, columns, times.length - 1 - index);
 	}
 
 	private final class Cursor implements MarketCursor {

@@ -47,6 +47,17 @@ class StooqMarketTest {
 	}
 
 	@Test
+	void shouldGiveTimeOfPreviousSessions() {
+		TimeMarketData data = market.getAt(new Time(20200106));
+
+		assertEquals(new Time(20200106), data.getTime(0));
+		assertEquals(new Time(20200103), data.getTime(1));
+		assertEquals(new Time(20200102), data.getTime(2));
+		assertThrows(IndexOutOfBoundsException.class, () -> data.getTime(3));
+		assertThrows(IndexOutOfBoundsException.class, () -> data.getTime(-1));
+	}
+
+	@Test
 	void shouldGiveSessionValuesAndHistoryOfEveryLayer() {
 		TimeMarketData data = market.getAt(new Time(20200106));
 

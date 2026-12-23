@@ -2,6 +2,7 @@ package com.alphatica.alis.trading.datamining.betterexits;
 
 import com.alphatica.alis.data.FloatArraySlice;
 import com.alphatica.alis.data.StandardMarketData;
+import com.alphatica.alis.data.market.Delisting;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.market.MarketType;
 import com.alphatica.alis.data.time.Time;
@@ -25,6 +26,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import static com.alphatica.alis.trading.order.Direction.BUY;
 import static com.alphatica.alis.trading.order.Direction.SELL;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class BetterExitSimulationTest {
@@ -77,6 +79,96 @@ class BetterExitSimulationTest {
 
 		assertEquals(0, result.trades());
 		assertEquals(1, finderCalls.get());
+	}
+
+	@Test
+	void shouldClosePositionInDelistedMarketAtDelistingPrice() throws AccountActionException {
+		StandardMarketData marketData = marketData(market(MARKET, 1, 2), market(OTHER_MARKET, 1, 2, 3, 4));
+		marketData.setDelistings(List.of(new Delisting(MARKET, new Time(3), 2.5)));
+		List<AccountAction> actions = List.of(
+				new AccountAction(new Time(1), new Deposit(100)),
+				new AccountAction(new Time(1), new Trade(MARKET, BUY, 1, 10, 0)));
+
+		BetterExitSimulationResult result = new BetterExitSimulation(
+				marketData, actions, finderWithResult(new AtomicInteger(), false), 0).run().orElseThrow();
+
+		assertTrue(result.account().getPositions().isEmpty());
+		assertEquals(115.0, result.account().getCash(), 1e-9);
+	}
+
+	@Test
+	void shouldDropPendingSellOfDelistedMarket() throws AccountActionException {
+		StandardMarketData marketData = marketData(market(MARKET, 1, 2, 4, 5), market(OTHER_MARKET, 1, 2, 3, 4, 5));
+		marketData.setDelistings(List.of(new Delisting(MARKET, new Time(3), 0.5)));
+		List<AccountAction> actions = List.of(
+				new AccountAction(new Time(1), new Deposit(100)),
+				new AccountAction(new Time(1), new Trade(MARKET, BUY, 1, 10, 0)));
+
+		BetterExitSimulationResult result = new BetterExitSimulation(
+				marketData, actions, finderExitingAt(new Time(2)), 0).run().orElseThrow();
+
+		assertEquals(1, result.trades());
+		assertTrue(result.account().getPositions().isEmpty());
+		assertEquals(95.0, result.account().getCash(), 1e-9);
+	}
+
+	@Test
+	void shouldUseLoggedSellOnDelistingSession() throws AccountActionException {
+		StandardMarketData marketData = marketData(market(MARKET, 1, 2, 3), market(OTHER_MARKET, 1, 2, 3, 4));
+		marketData.setDelistings(List.of(new Delisting(MARKET, new Time(3), 9)));
+		List<AccountAction> actions = List.of(
+				new AccountAction(new Time(1), new Deposit(100)),
+				new AccountAction(new Time(1), new Trade(MARKET, BUY, 1, 10, 0)),
+				new AccountAction(new Time(3), new Trade(MARKET, SELL, 2.05, 10, 0)));
+
+		BetterExitSimulationResult result = new BetterExitSimulation(
+				marketData, actions, finderWithResult(new AtomicInteger(), false), 0).run().orElseThrow();
+
+		assertTrue(result.account().getPositions().isEmpty());
+		assertEquals(110.5, result.account().getCash(), 1e-9);
+	}
+
+	@Test
+	void shouldFailWhenLoggedSellComesAfterDelisting() {
+		StandardMarketData marketData = marketData(market(MARKET, 1, 2), market(OTHER_MARKET, 1, 2, 3, 4));
+		marketData.setDelistings(List.of(new Delisting(MARKET, new Time(3), 2.5)));
+		List<AccountAction> actions = List.of(
+				new AccountAction(new Time(1), new Deposit(100)),
+				new AccountAction(new Time(1), new Trade(MARKET, BUY, 1, 10, 0)),
+				new AccountAction(new Time(4), new Trade(MARKET, SELL, 2.5, 10, 0)));
+		BetterExitSimulation simulation = new BetterExitSimulation(
+				marketData, actions, finderWithResult(new AtomicInteger(), false), 0);
+
+		assertThrows(AccountActionException.class, simulation::run);
+	}
+
+	private static StandardMarketData marketData(TestMarket first, TestMarket second) {
+		StandardMarketData marketData = new StandardMarketData();
+		marketData.addMarkets(Map.of(first.getName(), first, second.getName(), second));
+		return marketData;
+	}
+
+	private static BetterExitFinder finderExitingAt(Time exitTime) {
+		return new BetterExitFinder() {
+			@Override
+			public boolean shouldExit(
+					Account account,
+					TimeMarketData marketData,
+					TimeMarketDataSet allData,
+					MarketStateSet marketStateSet) {
+				return marketData.getTime().equals(exitTime);
+			}
+
+			@Override
+			public String name() {
+				return "exit at time";
+			}
+
+			@Override
+			public String description() {
+				return "Exits at a fixed time";
+			}
+		};
 	}
 
 	private static BetterExitFinder finderRecordingState(List<Double> observedStateValues) {

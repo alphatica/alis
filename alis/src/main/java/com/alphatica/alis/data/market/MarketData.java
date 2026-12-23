@@ -5,6 +5,7 @@ import com.alphatica.alis.data.time.TimeMarketData;
 import com.alphatica.alis.data.time.TimeMarketDataSet;
 import com.alphatica.alis.data.time.TimeMarketDataSetCache;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -18,6 +19,10 @@ public interface MarketData {
 	List<Time> getTimes();
 
 	Market getMarket(MarketName marketName);
+
+	default Market getMarket(MarketName marketName, Time time) {
+		return MarketSegments.at(MarketSegments.sorted(listMarkets(market -> market.getName().equals(marketName))), time);
+	}
 
 	List<Market> listMarkets(Predicate<Market> filter);
 
@@ -47,10 +52,14 @@ public interface MarketData {
 	}
 
 	default TimeMarketDataSet snapshotAt(Time time) {
-		List<Market> markets = listMarkets(ALL);
-		Map<MarketName, TimeMarketData> result = HashMap.newHashMap(markets.size());
-		for (Market market : markets) {
-			TimeMarketData timeData = market.getAtOrPrevious(time);
+		Map<MarketName, List<Market>> byName = new HashMap<>();
+		for (Market market : listMarkets(ALL)) {
+			byName.computeIfAbsent(market.getName(), ignored -> new ArrayList<>()).add(market);
+		}
+		Map<MarketName, TimeMarketData> result = HashMap.newHashMap(byName.size());
+		for (List<Market> segments : byName.values()) {
+			Market market = segments.size() == 1 ? segments.getFirst() : MarketSegments.at(MarketSegments.sorted(segments), time);
+			TimeMarketData timeData = market == null ? null : market.getAtOrPrevious(time);
 			if (timeData != null) {
 				result.put(market.getName(), timeData);
 			}

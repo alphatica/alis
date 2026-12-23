@@ -22,6 +22,7 @@ public final class WebStart {
 	}
 
 	public static void main(String[] args) {
+		SystemCertificates.install();
 		int port = port(args);
 		String url = "http://" + HOST + ":" + port + "/";
 		switch (RunningInstance.probe(HOST, port)) {

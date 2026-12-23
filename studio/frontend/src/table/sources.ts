@@ -1,6 +1,6 @@
 // Row sources for VirtualTable.
 
-import { type Accessor, createSignal } from 'solid-js';
+import { type Accessor, createSignal, untrack } from 'solid-js';
 import { api, type ErrorMessage, toErrorMessage } from '../api';
 import { type ColumnSpec, formatRow, type Value } from '../format';
 import type { RowSource, Sort } from './VirtualTable';
@@ -45,6 +45,7 @@ export type PagedSource = RowSource<TextRow> & {
   load: () => void;
   /** Forgets all rows, e.g. while the data behind them is being replaced; load() fetches them again. */
   clear: () => void;
+  widest: Accessor<(TextRow | undefined)[] | undefined>;
 };
 
 const PAGE_SIZE = 200;
@@ -55,8 +56,9 @@ const MAX_CACHED_PAGES = 50;
  * (plus half a page ahead, so scrolling rarely shows "Loading…"). Pages are cached;
  * the ones farthest from the view are dropped when the cache is full.
  */
-export function pagedSource(url: string): PagedSource {
+export function pagedSource(address: string | Accessor<string>): PagedSource {
   const [meta, setMeta] = createSignal<TableMeta>();
+  const [widest, setWidest] = createSignal<(TextRow | undefined)[]>();
   const [error, setError] = createSignal<ErrorMessage>();
   const [version, setVersion] = createSignal(0);
   const [sort, setSort] = createSignal<Sort>();
@@ -74,11 +76,12 @@ export function pagedSource(url: string): PagedSource {
     const requests = inFlight;
     const requestGeneration = generation;
     requests.add(page);
+    const url = typeof address === 'string' ? address : untrack(address);
     const separator = url.includes('?') ? '&' : '?';
     const order = sort();
     const sortQuery = order ? `&sort=${order.column}&descending=${order.descending}` : '';
     api
-      .get<TableMeta & { offset: number; rows: Value[][] }>(
+      .get<TableMeta & { offset: number; rows: Value[][]; widest: (Value[] | null)[] }>(
         `${url}${separator}offset=${page * PAGE_SIZE}&limit=${PAGE_SIZE}${sortQuery}`,
       )
       .then(
@@ -90,6 +93,7 @@ export function pagedSource(url: string): PagedSource {
           stale.delete(page);
           evict();
           setMeta({ columns: response.columns, total: response.total, emptyMessage: response.emptyMessage });
+          setWidest(response.widest.map((row) => (row ? textRow(response.columns, row) : undefined)));
           setError(undefined);
           setVersion((v) => v + 1);
         },
@@ -145,12 +149,14 @@ export function pagedSource(url: string): PagedSource {
     inFlight = new Set();
     wanted = { first: 0, last: 0 };
     setMeta(undefined);
+    setWidest(undefined);
     setError(undefined);
     setVersion((v) => v + 1);
   };
 
   return {
     data: meta,
+    widest,
     error,
     load,
     clear,

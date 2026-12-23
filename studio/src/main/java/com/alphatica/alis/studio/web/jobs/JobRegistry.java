@@ -1,5 +1,8 @@
 package com.alphatica.alis.studio.web.jobs;
 
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+
 import com.alphatica.alis.studio.web.ErrorMessage;
 import com.alphatica.alis.studio.web.ErrorReports;
 import com.alphatica.alis.studio.web.ValidationException;
@@ -26,6 +29,8 @@ import java.util.concurrent.TimeUnit;
  * it ends, so a GUI opened later finds it ({@code GET /api/jobs}) and shows it again.
  */
 public final class JobRegistry {
+
+	private static final Logger LOG = LogManager.getLogger(JobRegistry.class);
 	public static final String ERROR_EVENT = "error";
 	static final String TOPIC_PREFIX = "job/";
 	private static final long FLUSH_INTERVAL_MILLIS = 200;
@@ -80,8 +85,10 @@ public final class JobRegistry {
 		try {
 			work.run(job);
 		} catch (ValidationException e) {
+			LOG.error("Job {} {} failed: {}", job.type(), job.id(), e.getMessage(), e);
 			job.channel().append(ERROR_EVENT, ErrorMessage.invalidInput(e.getMessage()));
 		} catch (Exception e) {
+			LOG.error("Job {} {} failed", job.type(), job.id(), e);
 			job.channel().append(ERROR_EVENT, ErrorMessage.unexpected(errorReports, e));
 		} finally {
 			job.channel().finish();

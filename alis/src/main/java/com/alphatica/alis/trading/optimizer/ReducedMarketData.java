@@ -46,6 +46,11 @@ final class ReducedMarketData implements MarketData {
 	}
 
 	@Override
+	public Market getMarket(MarketName marketName, Time time) {
+		return excluded.contains(marketName) ? null : base.getMarket(marketName, time);
+	}
+
+	@Override
 	public List<Market> listMarkets(Predicate<Market> filter) {
 		return base.listMarkets(market -> !excluded.contains(market.getName()) && filter.test(market));
 	}

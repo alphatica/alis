@@ -55,6 +55,7 @@ export function VirtualTable<R>(props: {
    * fit all rows, not only the ones in view, and do not change while scrolling.
    */
   widest?: (R | undefined)[];
+  rowClass?: (row: R) => string | undefined;
 }) {
   let wrap!: HTMLDivElement;
   let body: HTMLTableSectionElement | undefined;
@@ -197,7 +198,7 @@ export function VirtualTable<R>(props: {
                   }
                 >
                   {(row) => (
-                    <tr>
+                    <tr class={props.rowClass?.(row())}>
                       <For each={props.columns}>
                         {(column) => <td classList={{ num: column.numeric }}>{column.cell(row())}</td>}
                       </For>

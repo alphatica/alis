@@ -44,6 +44,7 @@ public final class BetterExitSimulation {
 			TimeMarketDataSet currentData = snapshots.at(time);
 			simulatedAccount.account().updateLastKnown(currentData);
 			evaluateOpenPositions(currentData);
+			simulatedAccount.processDelistings(marketData.getDelistingsAt(time), time).forEach(marketStateSet::delete);
 		}
 		return simulatedAccount.finish()
 				.map(account -> new BetterExitSimulationResult(account, trades));

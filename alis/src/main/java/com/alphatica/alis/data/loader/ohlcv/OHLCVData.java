@@ -11,6 +11,7 @@ import org.apache.commons.io.FileUtils;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -55,12 +56,39 @@ public class OHLCVData {
 		return market;
 	}
 
+	public void updateLayers(File file, Layer... layers) throws IOException {
+		if (!file.exists()) {
+			return;
+		}
+		List<String> lines = FileUtils.readLines(file, StandardCharsets.UTF_8);
+		for (String line : lines.subList(Math.min(1, lines.size()), lines.size())) {
+			String[] parts = line.split(",", -1);
+			Integer index = indexes.get(new Time(Integer.parseInt(parts[0])));
+			if (index == null) {
+				continue;
+			}
+			for (int column = 0; column < layers.length && column + 1 < parts.length; column++) {
+				if (!parts[column + 1].isEmpty()) {
+					rows.get(index).parseAndSet(parts[column + 1], layers[column]);
+				}
+			}
+		}
+	}
+
 	public Market toMarket(MarketType marketType) {
-		int size = rows.size();
+		return toMarket(marketType, rows);
+	}
+
+	public Market toMarket(MarketType marketType, Time from, Time to) {
+		return toMarket(marketType, rows.stream().filter(row -> !row.getTime().isBefore(from) && !row.getTime().isAfter(to)).toList());
+	}
+
+	private Market toMarket(MarketType marketType, List<OHLCVRow> selected) {
+		int size = selected.size();
 		int[] times = new int[size];
 		float[][] columns = new float[LAYERS.length][size];
 		for (int i = 0; i < size; i++) {
-			OHLCVRow row = rows.get(i);
+			OHLCVRow row = selected.get(i);
 			times[i] = row.getTime().time();
 			int newestFirst = size - 1 - i;
 			for (Layer layer : LAYERS) {

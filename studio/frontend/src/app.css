@@ -966,6 +966,57 @@ h2 {
 	border-left: 3px solid var(--loss);
 }
 
+/* ---------- Data: GPW ---------- */
+
+.tabpanel > .fill-column {
+	flex: 1 1 0;
+	min-height: 0;
+}
+
+.gpw-progress {
+	display: flex;
+	align-items: center;
+	gap: var(--space-3);
+	margin-bottom: var(--space-4);
+}
+
+.gpw-progress > .backtest-progress {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.gpw-file {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.download-dialog {
+	width: min(560px, 80vw);
+}
+
+.download-dialog p {
+	margin: 0 0 var(--space-3);
+}
+
+.ticker-filter {
+	width: 120px;
+}
+
+tr.event-error td {
+	color: var(--loss);
+}
+
+tr.event-warning td {
+	color: var(--series-2);
+}
+
+@media (max-width: 900px) {
+	.tabpanel > .fill-column {
+		flex: none;
+	}
+}
+
 /* ---------- Context menu (right click) ---------- */
 
 .context-menu-backdrop {
@@ -1396,7 +1447,7 @@ h2 {
 	letter-spacing: normal;
 	line-height: 1.5;
 	text-transform: none;
-	white-space: normal;
+	white-space: pre-line;
 	box-shadow: 0 4px 16px rgb(0 0 0 / 50%);
 }
 

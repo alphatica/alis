@@ -69,6 +69,7 @@ export function PagedTable(props: { source: PagedSource; class?: string }) {
       source={props.source}
       emptyMessage={props.source.data()?.emptyMessage}
       class={props.class}
+      widest={props.source.widest()}
     />
   );
 }

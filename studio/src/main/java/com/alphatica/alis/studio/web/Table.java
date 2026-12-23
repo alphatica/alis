@@ -17,7 +17,37 @@ public record Table(List<Column> columns, List<Object[]> rows, String emptyMessa
 	public TablePage page(int offset, int limit) {
 		int from = Math.min(offset, rows.size());
 		int to = Math.min(rows.size(), from + limit);
-		return new TablePage(columns, rows.size(), from, rows.subList(from, to), emptyMessage);
+		return new TablePage(columns, rows.size(), from, rows.subList(from, to), widest(), emptyMessage);
+	}
+
+	List<Object[]> widest() {
+		List<Object[]> widest = new ArrayList<>(columns.size());
+		int[] lengths = new int[columns.size()];
+		for (int column = 0; column < columns.size(); column++) {
+			widest.add(null);
+			lengths[column] = -1;
+		}
+		for (Object[] row : rows) {
+			for (int column = 0; column < columns.size() && column < row.length; column++) {
+				int length = textLength(row[column]);
+				if (length > lengths[column]) {
+					lengths[column] = length;
+					widest.set(column, row);
+				}
+			}
+		}
+		return widest;
+	}
+
+	private static int textLength(Object value) {
+		if (value == null) {
+			return 0;
+		}
+		if (value instanceof Number number) {
+			double magnitude = Math.abs(number.doubleValue());
+			return Long.toString((long) magnitude).length() + (number.doubleValue() < 0 ? 1 : 0);
+		}
+		return value.toString().length();
 	}
 
 	public Table sortedBy(int column, boolean descending) {
@@ -37,6 +67,7 @@ public record Table(List<Column> columns, List<Object[]> rows, String emptyMessa
 	/**
 	 * Rows {@code offset .. offset + rows.size()} of a table with {@code total} rows.
 	 */
-	public record TablePage(List<Column> columns, int total, int offset, List<Object[]> rows, String emptyMessage) {
+	public record TablePage(List<Column> columns, int total, int offset, List<Object[]> rows, List<Object[]> widest,
+							String emptyMessage) {
 	}
 }

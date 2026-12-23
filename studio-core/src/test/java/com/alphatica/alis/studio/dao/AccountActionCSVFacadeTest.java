@@ -31,4 +31,21 @@ class AccountActionCSVFacadeTest {
 				new AccountAction(new Time(20231030), new Deposit(150000.0)),
 				new AccountAction(new Time(20250723), new Trade(new MarketName("gig"), SELL, 2.05, 4025, 0.0))), actions);
 	}
+
+	@Test
+	void shouldKeepOriginalTextOfEachActionRow() throws IOException {
+		String content = """
+				# account history
+				20231030,Deposit,150000.00
+
+				20250723,Trade,gig,Sell,2.050,4025,0.00 # delisting
+				""";
+
+		List<AccountActionCSVFacade.Row> rows = AccountActionCSVFacade.readRows(new StringReader(content));
+
+		assertEquals(List.of("20231030,Deposit,150000.00", "20250723,Trade,gig,Sell,2.050,4025,0.00 # delisting"),
+				rows.stream().map(AccountActionCSVFacade.Row::text).toList());
+		assertEquals(new AccountAction(new Time(20250723), new Trade(new MarketName("gig"), SELL, 2.05, 4025, 0.0)),
+				rows.get(1).action());
+	}
 }
