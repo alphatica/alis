@@ -7,6 +7,13 @@ if [ "$BRANCH" = "private" ]; then
     exit 1
 fi
 
+uncommitted=$(git status --porcelain --untracked-files=all)
+if [ -n "$uncommitted" ]; then
+    echo "Uncommitted files:" >&2
+    echo "$uncommitted" >&2
+    exit 1
+fi
+
 deploy_target="${DEPLOY_SSH_TARGET:-ubuntu@alphatica.com}"
 deploy_port="${DEPLOY_SSH_PORT:-23}"
 site_copy="../alphatica.com/web/src/public/downloads/alis.zip"
@@ -19,7 +26,7 @@ zip -r alis.zip alis-studio/
 
 mkdir -p -- "$(dirname -- "$site_copy")"
 cp -- alis.zip "$site_copy"
-echo "Skopiowano do strony: $site_copy"
+echo "Finished copying: $site_copy"
 
 scp -P "$deploy_port" alis.zip "$deploy_target:alis.zip.upload"
 ssh -p "$deploy_port" "$deploy_target" \
@@ -27,5 +34,5 @@ ssh -p "$deploy_port" "$deploy_target" \
      && sudo install -m 0644 alis.zip.upload /var/www/html/downloads/.alis.zip.new \
      && sudo mv -f /var/www/html/downloads/.alis.zip.new /var/www/html/downloads/alis.zip \
      && rm -f alis.zip.upload"
-echo "Wgrano na serwer: /var/www/html/downloads/alis.zip"
+echo "Uploaded"
 rm -f alis.zip
