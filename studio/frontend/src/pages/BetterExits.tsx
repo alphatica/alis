@@ -13,7 +13,7 @@ import { StableLabel } from '../components/StableLabel';
 import { type ColumnSpec, formatValue, numberFormat, type Value } from '../format';
 import { createJob } from '../jobs';
 import { betterExitsOptions, type BetterExitsOptions } from '../state';
-import { staticSource, valueColumns, VirtualTable } from '../table';
+import { rowHighlights, staticSource, valueColumns, VirtualTable } from '../table';
 import { showError } from '../toasts';
 
 /** One row of the results; `cells` are the values of the results columns. */
@@ -31,11 +31,13 @@ const [originalScore, setOriginalScore] = createSignal<Value>();
 
 const [iterations, setIterations] = createSignal<number>();
 const [results, setResults] = createSignal<Result[]>([]);
+const highlights = rowHighlights<Result>((row) => row.name);
 const [lastError, setLastError] = createSignal<ErrorMessage>();
 
 const job = createJob<SearchInput>('better-exits', {
   reset: () => {
     setResults([]);
+    highlights.clear();
     setIterations(undefined);
     setLastError(undefined);
   },
@@ -225,7 +227,7 @@ function ResultsTable(props: { columns: ColumnSpec[] }) {
   return (
     <VirtualTable
       columns={columns()}
-      source={staticSource(results)}
+      source={staticSource(results, highlights)}
       emptyMessage={
         running() ? 'No results yet.' : started() ? 'No results.' : 'Load an account log and start the search to see better exits.'
       }

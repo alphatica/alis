@@ -20,7 +20,7 @@ import { Tabs } from '../components/Tabs';
 import { type ColumnSpec, numberFormat, type Value } from '../format';
 import { createJob } from '../jobs';
 import { type Equity, followDefaults, type Stat, walkForwardOptions, type WalkForwardOptions } from '../state';
-import { type Column, type LiveRows, liveRows, staticSource, textColumns, textRow, VirtualTable } from '../table';
+import { type Column, type LiveRows, liveRows, rowHighlights, staticSource, textColumns, textRow, VirtualTable } from '../table';
 
 /** The form as sent to the backend (WalkForwardApi.StartRequest). */
 type WalkForwardInput = {
@@ -73,6 +73,7 @@ let previewRequest = 0;
 const [windowProgress, setWindowProgress] = createSignal<WindowProgress>();
 const [iterations, setIterations] = createSignal<number>();
 const [windows, setWindows] = createSignal<WindowRow[]>([]);
+const windowHighlights = rowHighlights<WindowRow>((row) => row.number);
 const [progress, setProgress] = createSignal<Progress>();
 const [result, setResult] = createSignal<BacktestView>();
 const [lastError, setLastError] = createSignal<ErrorMessage>();
@@ -105,6 +106,7 @@ const job = createJob<WalkForwardInput>('walk-forward', {
     trades.clear();
     waitingRows = [];
     setWindows([]);
+    windowHighlights.clear();
     setWindowProgress(undefined);
     setIterations(undefined);
     setProgress(undefined);
@@ -489,7 +491,7 @@ function WindowsTable() {
   return (
     <VirtualTable
       columns={columns}
-      source={staticSource(windows)}
+      source={staticSource(windows, windowHighlights)}
       emptyMessage={running() ? 'The windows are listed as they are optimized.' : 'Start a walk-forward to see its windows.'}
     />
   );

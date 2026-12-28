@@ -11,6 +11,7 @@ import {
   Show,
   untrack,
 } from 'solid-js';
+import { type Highlights, isRowClick, rowPressed } from './highlights';
 
 /** How to show one column. `cell` may return text or any element (colored value, button…). */
 export type Column<R> = {
@@ -34,6 +35,7 @@ export type RowSource<R> = {
   /** Rows start..end are on screen (plus a margin); a source may fetch them now. */
   request?: (start: number, end: number) => void;
   sort?: { current: Accessor<Sort | undefined>; set: (sort: Sort | undefined) => void };
+  highlights: Highlights<R>;
 };
 
 const ESTIMATED_ROW_HEIGHT = 32;
@@ -44,6 +46,7 @@ const INITIAL_VIEW_HEIGHT = 400;
 /**
  * Table with a sticky header. Only the rows in view (plus a margin) are in the DOM, so tables with
  * thousands of rows scroll and update as fast as small ones. All rows have the same height (no wrapping).
+ * Clicking a row highlights it, clicking it again removes the highlight.
  */
 export function VirtualTable<R>(props: {
   columns: Column<R>[];
@@ -106,6 +109,10 @@ export function VirtualTable<R>(props: {
     const indices = order();
     return props.source.row(indices ? indices[index] : index);
   };
+
+  // One string: a separate classList would be lost whenever rowClass changes
+  const rowClass = (row: R) =>
+    [props.rowClass?.(row), props.source.highlights.has(row) && 'highlighted'].filter(Boolean).join(' ') || undefined;
 
   // Sizes are read in the ResizeObserver callback, after layout, so reading them does not force an extra layout.
   onMount(() => {
@@ -198,7 +205,11 @@ export function VirtualTable<R>(props: {
                   }
                 >
                   {(row) => (
-                    <tr class={props.rowClass?.(row())}>
+                    <tr
+                      class={rowClass(row())}
+                      onMouseDown={rowPressed}
+                      onClick={(event) => isRowClick(event) && props.source.highlights.toggle(row())}
+                    >
                       <For each={props.columns}>
                         {(column) => <td classList={{ num: column.numeric }}>{column.cell(row())}</td>}
                       </For>

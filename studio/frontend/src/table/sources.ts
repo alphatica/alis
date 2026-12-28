@@ -3,6 +3,7 @@
 import { type Accessor, createSignal, untrack } from 'solid-js';
 import { api, type ErrorMessage, toErrorMessage } from '../api';
 import { type ColumnSpec, formatRow, type Value } from '../format';
+import { type Highlights, rowHighlights } from './highlights';
 import type { RowSource, Sort } from './VirtualTable';
 
 /** Table as sent by the backend (Table.java): one value per column in each row, formatted by the GUI. */
@@ -29,8 +30,9 @@ export type TableMeta = {
  * All rows already in memory. Also for tables filled live (e.g. job output over the WebSocket):
  * keep the rows in a signal and append to it.
  */
-export function staticSource<R>(rows: Accessor<R[]>): RowSource<R> {
+export function staticSource<R>(rows: Accessor<R[]>, highlights: Highlights<R>): RowSource<R> {
   return {
+    highlights,
     count: () => rows().length,
     row: (index) => rows()[index],
   };
@@ -62,6 +64,8 @@ export function pagedSource(address: string | Accessor<string>): PagedSource {
   const [error, setError] = createSignal<ErrorMessage>();
   const [version, setVersion] = createSignal(0);
   const [sort, setSort] = createSignal<Sort>();
+  // By content: sorting, reloading and scrolling far away and back fetch the rows again
+  const highlights = rowHighlights<TextRow>((row) => row.text.join('\t'));
   let pages = new Map<number, TextRow[]>();
   // Pages from before the last load(): shown until their fresh version arrives, so a reload does not flash.
   let stale = new Map<number, TextRow[]>();
@@ -148,6 +152,7 @@ export function pagedSource(address: string | Accessor<string>): PagedSource {
     stale = new Map();
     inFlight = new Set();
     wanted = { first: 0, last: 0 };
+    highlights.clear();
     setMeta(undefined);
     setWidest(undefined);
     setError(undefined);
@@ -161,6 +166,7 @@ export function pagedSource(address: string | Accessor<string>): PagedSource {
     load,
     clear,
     request,
+    highlights,
     sort: {
       current: sort,
       set: (next) => {

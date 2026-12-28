@@ -3,6 +3,7 @@
 
 import { type Accessor, createMemo } from 'solid-js';
 import { type ColumnSpec, formatCell, isNumeric, type Value } from '../format';
+import { rowHighlights } from './highlights';
 import { type PagedSource, staticSource, type TableData, type TextRow, textRow } from './sources';
 import { type Column, VirtualTable } from './VirtualTable';
 
@@ -44,6 +45,9 @@ function sortKey(value: Value | undefined): number | null {
   return value === 'Infinity' ? Infinity : value === '-Infinity' ? -Infinity : null;
 }
 
+// Of all TextTables: by the row as sent by the backend, which stays the same object until the table is loaded again
+const highlights = rowHighlights<TextRow>((row) => row.values);
+
 /** Whole table already in memory. */
 export function TextTable(props: { table: TableData; class?: string }) {
   const columns = textColumns(() => props.table.columns);
@@ -52,7 +56,7 @@ export function TextTable(props: { table: TableData; class?: string }) {
   return (
     <VirtualTable
       columns={columns()}
-      source={staticSource(rows)}
+      source={staticSource(rows, highlights)}
       emptyMessage={props.table.emptyMessage}
       class={props.class}
       widest={widest()}

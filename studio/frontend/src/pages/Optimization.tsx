@@ -15,7 +15,7 @@ import { type ColumnSpec, numberFormat, type Value } from '../format';
 import { createJob } from '../jobs';
 import { showError } from '../toasts';
 import { followDefaults, optimizationOptions } from '../state';
-import { type Column, staticSource, valueColumns, VirtualTable } from '../table';
+import { type Column, rowHighlights, staticSource, valueColumns, VirtualTable } from '../table';
 
 /** One row of the results; `cells` are the values of the results columns. */
 type Result = { score: number; cells: Value[]; params: string[] };
@@ -46,6 +46,7 @@ const [maxPermutations, setMaxPermutations] = createSignal('');
 
 const [iterations, setIterations] = createSignal<number>();
 const [results, setResults] = createSignal<Result[]>([]);
+const highlights = rowHighlights<Result>((row) => row.params.join('\n'));
 const [lastError, setLastError] = createSignal<ErrorMessage>();
 const [shown, setShown] = createSignal<Result>();
 /** Strategy of the shown results, for the CSV file name. */
@@ -54,6 +55,7 @@ const [resultStrategy, setResultStrategy] = createSignal('');
 const job = createJob<OptimizationInput>('optimization', {
   reset: () => {
     setResults([]);
+    highlights.clear();
     setIterations(undefined);
     setLastError(undefined);
   },
@@ -249,7 +251,7 @@ function ResultsTable(props: { columns: ColumnSpec[] }) {
   return (
     <VirtualTable
       columns={columns()}
-      source={staticSource(results)}
+      source={staticSource(results, highlights)}
       emptyMessage={running() ? 'No results yet.' : started() ? 'No results.' : 'Start an optimization to see its results.'}
     />
   );

@@ -466,6 +466,15 @@ table.data tbody tr:not(.spacer):not(.sizer):hover td {
 	background: var(--surface-raised);
 }
 
+/* Clicked rows; the mouse is still over the row after the click, so the color has to win over the hover above */
+table.data tbody tr.highlighted:not(.spacer):not(.sizer) td {
+	background: color-mix(in srgb, var(--accent) 24%, var(--surface));
+}
+
+table.data tbody tr.highlighted:not(.spacer):not(.sizer):hover td {
+	background: color-mix(in srgb, var(--accent) 32%, var(--surface));
+}
+
 table.data .num {
 	text-align: right;
 }

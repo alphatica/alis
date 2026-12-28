@@ -1,6 +1,7 @@
 import { createSignal } from 'solid-js';
 import type { TextRow } from './sources';
 import type { RowSource } from './VirtualTable';
+import { rowHighlights } from './highlights';
 import { widestTracker } from './TextTable';
 
 /**
@@ -22,6 +23,7 @@ export function liveRows() {
       version();
       return rows[rows.length - 1 - index];
     },
+    highlights: rowHighlights(),
   };
   return {
     source,
@@ -41,6 +43,7 @@ export function liveRows() {
     clear: () => {
       rows = [];
       tracker.clear();
+      source.highlights.clear();
       setVersion((v) => v + 1);
       setWidest([]);
     },
