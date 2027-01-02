@@ -1,9 +1,5 @@
-package com.alphatica.alis.data.loader.stooq;
+package com.alphatica.alis.data.market;
 
-import com.alphatica.alis.data.market.Market;
-import com.alphatica.alis.data.market.MarketCursor;
-import com.alphatica.alis.data.market.MarketName;
-import com.alphatica.alis.data.market.MarketType;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
 
@@ -12,14 +8,14 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.RandomAccess;
 
-public class StooqMarket implements Market {
+public class ArrayMarket implements Market {
 	private final MarketName name;
 	private final MarketType marketType;
 	private final int[] times;
 	private final float[][] columns;
 	private final List<Time> timeList;
 
-	public StooqMarket(MarketName name, MarketType marketType, int[] times, float[][] columns) {
+	public ArrayMarket(MarketName name, MarketType marketType, int[] times, float[][] columns) {
 		for (float[] column : columns) {
 			if (column.length != times.length) {
 				throw new IllegalArgumentException("Every layer must have a value for every time");

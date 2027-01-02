@@ -1,7 +1,7 @@
 package com.alphatica.alis.data.loader.ohlcv;
 
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.ArrayMarket;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.market.MarketType;
@@ -16,8 +16,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
-import java.util.function.BiConsumer;
 
 import static java.lang.String.format;
 
@@ -95,29 +93,11 @@ public class OHLCVData {
 				columns[layer.getIndex()][newestFirst] = row.get(layer);
 			}
 		}
-		return new StooqMarket(getName(), marketType, times, columns);
+		return new ArrayMarket(getName(), marketType, times, columns);
 	}
 
 	public MarketName getName() {
 		return name;
-	}
-
-	public void updateData(String path, int dateCol, int valueCol, BiConsumer<OHLCVRow, String> consumer) throws IOException {
-		File file = new File(path);
-		if (!file.exists()) {
-			return;
-		}
-		List<String> lines = FileUtils.readLines(file, Charset.defaultCharset());
-		if (lines.isEmpty()) {
-			return;
-		}
-		lines.removeFirst();
-		for (String line : lines) {
-			String[] parts = line.split(",");
-			Time date = new Time(Integer.parseInt(parts[dateCol]));
-			final Optional<Integer> indexForDate = Optional.ofNullable(indexes.get(date));
-			indexForDate.ifPresent(index -> consumer.accept(rows.get(index), parts[valueCol]));
-		}
 	}
 
 	public List<OHLCVRow> getRows() {

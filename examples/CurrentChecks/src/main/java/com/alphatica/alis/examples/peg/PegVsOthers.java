@@ -6,7 +6,7 @@ import com.alphatica.alis.condition.IndicatorBelowOrEqualLevel;
 import com.alphatica.alis.condition.changecheck.ChangeCheck;
 import com.alphatica.alis.condition.changecheck.ChangeCheckExecutor;
 import com.alphatica.alis.condition.changecheck.ChangeCheckResult;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.indicators.PEG;
@@ -14,6 +14,7 @@ import com.alphatica.alis.indicators.trend.MinMax;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutionException;
 
 import static com.alphatica.alis.condition.Condition.all;
@@ -22,22 +23,21 @@ import static com.alphatica.alis.condition.Condition.not;
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class PegVsOthers {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
 	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-		StooqLoader.unzipNewPL(WORK_DIR, "Downloads");
-		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
-		checkDate(stooqData, new Time(2014_01_02));
-		checkDate(stooqData, new Time(2015_01_02));
-		checkDate(stooqData, new Time(2016_01_04));
-		checkDate(stooqData, new Time(2017_01_02));
-		checkDate(stooqData, new Time(2018_01_03));
-		checkDate(stooqData, new Time(2019_01_02));
-		checkDate(stooqData, new Time(2020_01_02));
-		checkDate(stooqData, new Time(2021_01_04));
-		checkDate(stooqData, new Time(2022_01_03));
-		checkDate(stooqData, new Time(2023_01_03));
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
+		checkDate(gpwData, new Time(2014_01_02));
+		checkDate(gpwData, new Time(2015_01_02));
+		checkDate(gpwData, new Time(2016_01_04));
+		checkDate(gpwData, new Time(2017_01_02));
+		checkDate(gpwData, new Time(2018_01_03));
+		checkDate(gpwData, new Time(2019_01_02));
+		checkDate(gpwData, new Time(2020_01_02));
+		checkDate(gpwData, new Time(2021_01_04));
+		checkDate(gpwData, new Time(2022_01_03));
+		checkDate(gpwData, new Time(2023_01_03));
 	}
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'

@@ -1,6 +1,6 @@
 package com.alphatica.alis.examples.rateofchange;
 
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
@@ -13,6 +13,8 @@ import com.alphatica.alis.trading.account.actions.AccountActionException;
 import com.alphatica.alis.trading.strategy.StrategyExecutor;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -25,11 +27,11 @@ import java.util.stream.Collectors;
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class RateOfChangeOptimization {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
-	public static void main(String[] args) throws ExecutionException, InterruptedException {
+	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
 		Random random = new Random();
-		MarketData marketData = StooqLoader.loadPL(WORK_DIR);
+		MarketData marketData = GpwLoader.load(Path.of(WORK_DIR)).data();
 		TaskExecutor<Double> lambdaExecutor = new TaskExecutor<>();
 		for (int task = 0; task < 1000; task++) {
 			lambdaExecutor.submit(() -> {
@@ -46,9 +48,9 @@ public class RateOfChangeOptimization {
 		lambdaExecutor.getResults();
 	}
 
-	public static void mainVerify(String[] args) throws ExecutionException, InterruptedException, AccountActionException {
+	public static void mainVerify(String[] args) throws IOException, ExecutionException, InterruptedException, AccountActionException {
 		Random random = new Random();
-		MarketData marketData = StooqLoader.loadPL(WORK_DIR);
+		MarketData marketData = GpwLoader.load(Path.of(WORK_DIR)).data();
 		checkStrategy(marketData, 107, 26, 34, -7, new Time(2018_01_23), new Time(2025_01_01));
 		checkStrategy(marketData, 108, 369, 59, -79, new Time(2018_01_23), new Time(2025_01_01));
 		checkStrategy(marketData, 97, 369, 84, -82, new Time(2018_01_23), new Time(2025_01_01));

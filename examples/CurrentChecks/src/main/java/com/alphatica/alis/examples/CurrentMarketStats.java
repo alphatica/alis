@@ -1,34 +1,34 @@
 package com.alphatica.alis.examples;
 
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
 import com.alphatica.alis.indicators.Indicator;
-import com.alphatica.alis.indicators.trend.MinMax;
 import com.alphatica.alis.indicators.Regressions;
+import com.alphatica.alis.indicators.trend.MinMax;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutionException;
 
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class CurrentMarketStats {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
 	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-		StooqLoader.unzipNewPL(WORK_DIR, "Downloads");
-		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
-		showMarketBreadth(stooqData);
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
+		showMarketBreadth(gpwData);
 	}
 
-	private static void showMarketBreadth(MarketData stooqData) {
+	private static void showMarketBreadth(MarketData gpwData) {
 		divider("Market breadth");
-		Time last = stooqData.getTimes().getLast();
+		Time last = gpwData.getTimes().getLast();
 		Indicator indicator = getQuadraticRegressionSlopeIndicator(430);
-		double currentLevel = getMarketBreadth(stooqData, last, indicator);
+		double currentLevel = getMarketBreadth(gpwData, last, indicator);
 		System.out.println("Current level (required above 0.65 for bull market): " + currentLevel);
 	}
 
@@ -74,17 +74,17 @@ public class CurrentMarketStats {
 	}
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
-	private static void showMinMaxRatio(MarketData stooqData) {
+	private static void showMinMaxRatio(MarketData gpwData) {
 		divider("Min-Max Ratio");
-		Time last = stooqData.getTimes().getLast();
-		final int[] stats = getMinMaxStats(stooqData, last);
+		Time last = gpwData.getTimes().getLast();
+		final int[] stats = getMinMaxStats(gpwData, last);
 		System.out.printf("%.3f (+%d -%d)%n", (double) stats[0] / (stats[0] + stats[1]), stats[0], stats[1]);
 	}
 
-	private static int[] getMinMaxStats(MarketData stooqData, Time time) {
+	private static int[] getMinMaxStats(MarketData gpwData, Time time) {
 		MinMax minMax = new MinMax(260);
 		final int[] stats = {0, 0};
-		for (Market market : stooqData.listMarkets(STOCKS)) {
+		for (Market market : gpwData.listMarkets(STOCKS)) {
 			TimeMarketData marketData = market.getAt(time);
 			if (marketData != null) {
 				double minMaxNow = minMax.calculate(marketData);

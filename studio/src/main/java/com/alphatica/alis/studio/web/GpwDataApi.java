@@ -60,7 +60,7 @@ final class GpwDataApi {
 		routes.post(PATH + "/update-load", this::updateAndLoad);
 		routes.post(PATH + "/load", ctx -> start(ctx, LOAD_JOB, job -> load(job, () -> GpwDataService.load(directory, JobLines.of(job)))));
 		routes.post(PATH + "/load-directory", ctx -> {
-			Path source = directory(ctx.bodyAsClass(DataApi.DirectoryRequest.class).directory());
+			Path source = directory(ctx.bodyAsClass(DirectoryRequest.class).directory());
 			start(ctx, LOAD_JOB, job -> load(job, () -> GpwDataService.loadDirectory(source, JobLines.of(job))));
 		});
 		TableRoutes.paged(routes, PATH + "/gpw/events", eventTable, (ctx, table) -> byTicker(table, ctx.queryParam("ticker")));
@@ -180,6 +180,9 @@ final class GpwDataApi {
 	}
 
 	record UpdateRequest(Boolean full) {
+	}
+
+	record DirectoryRequest(String directory) {
 	}
 
 	private interface Loader {

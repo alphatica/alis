@@ -1,7 +1,7 @@
 package com.alphatica.alis.examples.buyleader;
 
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.time.Time;
@@ -9,6 +9,8 @@ import com.alphatica.alis.data.time.TimeMarketData;
 import com.alphatica.alis.data.time.TimeMarketDataSet;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ExecutionException;
@@ -16,23 +18,22 @@ import java.util.concurrent.ExecutionException;
 import static com.alphatica.alis.data.time.TimeMarketDataFilters.STOCKS;
 
 public class BuyBest {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
-	public static void main(String[] args) throws ExecutionException, InterruptedException {
-//		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
-		MarketData stooqData = StooqLoader.loadUS(WORK_DIR);
-		List<Time> times = stooqData.getTimes().stream().filter(t -> t.isAfter(new Time(2016_01_01))).toList();
+	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
+		List<Time> times = gpwData.getTimes().stream().filter(t -> t.isAfter(new Time(2016_01_01))).toList();
 		for (int len = 2; len < 500; len++) {
-			BuyLeaderPortfolio portfolio = evaluateLength(stooqData, times, len);
+			BuyLeaderPortfolio portfolio = evaluateLength(gpwData, times, len);
 			System.out.println("len: " + len + " " + (portfolio.totalValue() / portfolio.spent()));
 		}
 	}
 
-	private static BuyLeaderPortfolio evaluateLength(MarketData stooqData, List<Time> times, int len) {
+	private static BuyLeaderPortfolio evaluateLength(MarketData gpwData, List<Time> times, int len) {
 		BuyLeaderPortfolio portfolio = new BuyLeaderPortfolio();
 		for (Time time : times) {
-			processSession(stooqData.cachedSnapshotAt(time), portfolio, len);
+			processSession(gpwData.cachedSnapshotAt(time), portfolio, len);
 		}
 		return portfolio;
 	}

@@ -29,8 +29,6 @@ type GpwStatus = {
 
 type GpwProgress = { stage: string; done: number; total: number; secondsLeft: number; file: string | null };
 
-type BrowserTarget = { title: string; load: (path: string) => void };
-
 const STAGES: Record<string, string> = {
   INSTRUMENTS: 'Instrument lists',
   PAGES: 'Price histories',
@@ -49,15 +47,11 @@ const EVENTS_URL = '/api/data/gpw/events';
 const FILTER_DELAY_MILLIS = 300;
 
 // Kept outside the component, so the state is still there after switching screens.
-const [tab, setTab] = createSignal(0);
 const [gpwView, setGpwView] = createSignal(0);
 /** Directory shown in the browser; the server starts in the user's home directory. */
 const [listing, setListing] = createSignal<DirectoryListing>();
-const [browser, setBrowser] = createSignal<BrowserTarget>();
-/** True while market data is being loaded: the markets table is hidden and the Load buttons are off until it is done. */
-const [loading, setLoading] = createSignal(false);
+const [browserOpen, setBrowserOpen] = createSignal(false);
 /** URL of the running load, so its button can say "Loading…". */
-const [loadingUrl, setLoadingUrl] = createSignal<string>();
 const [gpwLoadingUrl, setGpwLoadingUrl] = createSignal<string>();
 const [gpwStatus, setGpwStatus] = createSignal<GpwStatus>();
 const [confirmation, setConfirmation] = createSignal<GpwStatus>();
@@ -87,18 +81,6 @@ async function start(url: string, body?: unknown, onDone?: () => void) {
     showError(e);
     onDone?.();
   }
-}
-
-/** Loading replaces the markets: the old table is cleared at once and the new one shown when loading ends. */
-function load(url: string, body?: unknown) {
-  markets.clear();
-  setLoading(true);
-  setLoadingUrl(url);
-  start(url, body, () => {
-    setLoading(false);
-    setLoadingUrl(undefined);
-    markets.load();
-  });
 }
 
 function gpwLoad(url: string, body?: unknown) {
@@ -195,25 +177,13 @@ async function browse(path?: string) {
   }
 }
 
-function openBrowser(target: BrowserTarget) {
-  setBrowser(target);
+function openBrowser() {
+  setBrowserOpen(true);
   browse(listing()?.path);
 }
 
 function loadDirectory(path: string) {
-  const target = browser();
-  setBrowser(undefined);
-  target?.load(path);
-}
-
-function loadStooqDirectory(path: string) {
-  // Never two loads at once
-  if (!loading()) {
-    load('/api/data/load-pl-directory', { directory: path });
-  }
-}
-
-function loadGpwDirectory(path: string) {
+  setBrowserOpen(false);
   if (!gpwBusy()) {
     gpwLoad('/api/data/load-directory', { directory: path });
   }
@@ -221,7 +191,7 @@ function loadGpwDirectory(path: string) {
 
 function DirectoryBrowser() {
   return (
-    <Modal open={browser() !== undefined} onClose={() => setBrowser(undefined)} title={browser()?.title ?? ''}>
+    <Modal open={browserOpen()} onClose={() => setBrowserOpen(false)} title="Load from directory">
       <div class="dir-browser">
         <div class="dir-current">
           <button
@@ -249,7 +219,7 @@ function DirectoryBrowser() {
           </For>
         </ul>
         <div class="toolbar dialog-actions">
-          <button class="btn" type="button" onClick={() => setBrowser(undefined)}>
+          <button class="btn" type="button" onClick={() => setBrowserOpen(false)}>
             Cancel
           </button>
         </div>
@@ -369,94 +339,39 @@ function TickerFilter() {
   );
 }
 
-function GpwTab() {
+export function Data() {
   onMount(refreshStatus);
   createEffect(on(update.running, (running) => !running && refreshStatus(), { defer: true }));
   return (
-    <div class="fill-column">
-      <div class="toolbar">
-        <button class="btn btn-primary" type="button" disabled={gpwBusy()} onClick={updateAndLoad}>
-          <StableLabel labels={['Update & Load', 'Updating…']} current={update.running() ? 1 : 0} />
-        </button>
-        <button class="btn" type="button" disabled={gpwBusy()} onClick={() => gpwLoad('/api/data/load')}>
-          <StableLabel labels={['Load', 'Loading…']} current={gpwLoadingUrl() === '/api/data/load' ? 1 : 0} />
-        </button>
-        <button
-          class="btn"
-          type="button"
-          disabled={gpwBusy()}
-          onClick={() => openBrowser({ title: 'Load GPW from directory', load: loadGpwDirectory })}
-        >
-          <StableLabel
-            labels={['Load from directory…', 'Loading…']}
-            current={gpwLoadingUrl() === '/api/data/load-directory' ? 1 : 0}
-          />
-        </button>
-        <Show when={!update.running() && gpwStatus()}>
-          {(status) => <span class="muted">{statusText(status())}</span>}
-        </Show>
-      </div>
-      <Show when={update.running()}>
-        <UpdateProgress />
-      </Show>
-      <DownloadDialog />
-      <Tabs
-        selected={gpwView()}
-        onSelect={setGpwView}
-        tabs={[
-          { label: 'Events', content: () => <EventsTable />, actions: () => <TickerFilter /> },
-          { label: 'Markets', content: () => <Loaded store={markets}>{() => <PagedTable source={markets} />}</Loaded> },
-        ]}
-      />
-    </div>
-  );
-}
-
-function StooqTab() {
-  return (
-    <div class="fill-column">
-      <div class="toolbar">
-        <a class="btn" href="https://stooq.pl/db/h/" target="_blank" rel="noopener">
-          Open Stooq.pl ↗
-        </a>
-        <button class="btn" type="button" onClick={() => start('/api/data/unzip')}>
-          Unzip downloaded
-        </button>
-        <button class="btn btn-primary" type="button" disabled={loading()} onClick={() => load('/api/data/load-pl')}>
-          <StableLabel labels={['Load PL', 'Loading…']} current={loadingUrl() === '/api/data/load-pl' ? 1 : 0} />
-        </button>
-        <button class="btn btn-primary" type="button" disabled={loading()} onClick={() => load('/api/data/load-us')}>
-          <StableLabel labels={['Load US', 'Loading…']} current={loadingUrl() === '/api/data/load-us' ? 1 : 0} />
-        </button>
-        <button
-          class="btn"
-          type="button"
-          disabled={loading()}
-          onClick={() => openBrowser({ title: 'Load PL from directory', load: loadStooqDirectory })}
-        >
-          <StableLabel
-            labels={['Load PL from directory…', 'Loading…']}
-            current={loadingUrl() === '/api/data/load-pl-directory' ? 1 : 0}
-          />
-        </button>
-      </div>
-      <Show when={!loading()}>
-        <Loaded store={markets}>{() => <PagedTable source={markets} />}</Loaded>
-      </Show>
-    </div>
-  );
-}
-
-export function Data() {
-  return (
     <div class="page-fill">
       <div class="fill-column">
+        <div class="toolbar">
+          <button class="btn btn-primary" type="button" disabled={gpwBusy()} onClick={updateAndLoad}>
+            <StableLabel labels={['Update & Load', 'Updating…']} current={update.running() ? 1 : 0} />
+          </button>
+          <button class="btn" type="button" disabled={gpwBusy()} onClick={() => gpwLoad('/api/data/load')}>
+            <StableLabel labels={['Load', 'Loading…']} current={gpwLoadingUrl() === '/api/data/load' ? 1 : 0} />
+          </button>
+          <button class="btn" type="button" disabled={gpwBusy()} onClick={openBrowser}>
+            <StableLabel
+              labels={['Load from directory…', 'Loading…']}
+              current={gpwLoadingUrl() === '/api/data/load-directory' ? 1 : 0}
+            />
+          </button>
+          <Show when={!update.running() && gpwStatus()}>
+            {(status) => <span class="muted">{statusText(status())}</span>}
+          </Show>
+        </div>
+        <Show when={update.running()}>
+          <UpdateProgress />
+        </Show>
+        <DownloadDialog />
         <Tabs
-          selected={tab()}
-          onSelect={setTab}
+          selected={gpwView()}
+          onSelect={setGpwView}
           tabs={[
-            { label: 'GPW', content: () => <GpwTab /> },
-            { label: 'Stooq', content: () => <StooqTab /> },
+            { label: 'Events', content: () => <EventsTable />, actions: () => <TickerFilter /> },
+            { label: 'Markets', content: () => <Loaded store={markets}>{() => <PagedTable source={markets} />}</Loaded> },
           ]}
         />
       </div>

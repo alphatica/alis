@@ -1,7 +1,7 @@
 package com.alphatica.alis.studio.logic.trading.signals;
 
 import com.alphatica.alis.data.StandardMarketData;
-import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.ArrayMarket;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.market.MarketType;
 import com.alphatica.alis.data.time.Time;
@@ -59,7 +59,7 @@ class SignalsProviderTest {
 		float[] newestFirst = {12f, 11f, 10f};
 		float[][] columns = {newestFirst, newestFirst, newestFirst, newestFirst, newestFirst, newestFirst};
 		StandardMarketData data = new StandardMarketData();
-		data.addMarkets(Map.of(ABC, new StooqMarket(ABC, MarketType.STOCK, sessions, columns)));
+		data.addMarkets(Map.of(ABC, new ArrayMarket(ABC, MarketType.STOCK, sessions, columns)));
 		return data;
 	}
 }

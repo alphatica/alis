@@ -17,7 +17,7 @@ It has two parts:
 - **Drawdown check** – see how unusual the current drawdown is, by depth and by length, compared with past ones.
 - **Optimization** – search strategy parameters: full permutation, genetic algorithm or random. Rank results by CAGR, Sharpe, Calmar, Jensen's alpha and other scores. Check robustness with verifiers (remove markets, remove orders, fuzzy start time).
 - **Better exits** – load your trade log and test exit rules on it: trailing stop, SMA, time in position and others.
-- **Data** – free daily data from [Stooq.pl](https://stooq.pl/db/h/): Polish (GPW) and US markets, or from gpw.pl (Polish stocks and indices, adjusted for splits and dividends).
+- **Data** – free daily data from gpw.pl: Polish stocks and indices, adjusted for splits and dividends.
 
 ## Highlights
 
@@ -67,8 +67,7 @@ Long optimizations keep running on the server when you close the browser.
    On Android you can run the same command in Termux. On iOS use an SSH app with port forwarding.
 3. Open `http://localhost:7070` in the browser on your laptop or phone.
 
-To get market data on the server, copy the Stooq ZIP file to `~/Downloads` on the server
-and click **Data → Stooq → Unzip downloaded**, then **Load PL** or **Load US**, or click **Data → GPW → Update & Load**.
+To get market data on the server, click **Data → Update & Load**.
 
 Note: **Quit** in the top bar stops Studio on the server.
 
@@ -87,10 +86,7 @@ Options: `--no-browser` (do not open a browser), `--port=8080` (another port).
 
 First run:
 1. Accept the license.
-2. Go to **Data → Stooq → Open Stooq.pl** and download daily data (ASCII, e.g. `d_pl_txt.zip`).
-3. Click **Unzip downloaded**, then **Load PL** or **Load US**.
-
-Or go to **Data → GPW → Update & Load** (the first download takes about 9 hours).
+2. Go to **Data → Update & Load** (the first download takes about 15 hours).
 
 GPW data: downloaded by each user from gpw.pl for their own use. Alis does not ship any GPW data.
 Passing the data on, also as files computed from it, requires a licence from GPW.

@@ -1,7 +1,7 @@
 package com.alphatica.alis.studio.logic.trading.walkforward;
 
 import com.alphatica.alis.data.StandardMarketData;
-import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.ArrayMarket;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketName;
 import com.alphatica.alis.data.market.MarketType;
@@ -45,7 +45,7 @@ final class TestMarkets {
 			float[][] columns = Collections.nCopies(6, newestFirst).toArray(float[][]::new);
 			int[] sessions = times.stream().mapToInt(Time::time).toArray();
 			MarketName marketName = new MarketName(name);
-			markets.put(marketName, new StooqMarket(marketName, MarketType.STOCK, sessions, columns));
+			markets.put(marketName, new ArrayMarket(marketName, MarketType.STOCK, sessions, columns));
 		});
 		StandardMarketData data = new StandardMarketData();
 		data.addMarkets(markets);

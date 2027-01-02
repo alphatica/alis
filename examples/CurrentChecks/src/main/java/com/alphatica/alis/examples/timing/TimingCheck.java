@@ -1,7 +1,7 @@
 package com.alphatica.alis.examples.timing;
 
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
@@ -9,15 +9,17 @@ import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 public class TimingCheck {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
-	public static void main(String[] args) throws ExecutionException, InterruptedException {
-		MarketData data = StooqLoader.loadPL(WORK_DIR);
-		MarketName market = new MarketName("spx");
+	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
+		MarketData data = GpwLoader.load(Path.of(WORK_DIR)).data();
+		MarketName market = new MarketName("wig");
 		Signal signal = new BuyWithSma(5, false);
 //		Signal signal = new AlwaysSignal();
 		double result = check(data, signal, market);

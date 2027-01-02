@@ -1,7 +1,7 @@
 package com.alphatica.alis.data;
 
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.ArrayMarket;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
@@ -141,13 +141,13 @@ class StandardMarketDataSegmentsTest {
 		return rob == null ? Map.of() : Map.of(ROB, rob.getData(CLOSE, 0));
 	}
 
-	private static StooqMarket market(MarketName name, int[] times, float[] closes) {
+	private static ArrayMarket market(MarketName name, int[] times, float[] closes) {
 		float[][] columns = new float[Layer.values().length][times.length];
 		for (float[] column : columns) {
 			for (int i = 0; i < closes.length; i++) {
 				column[closes.length - 1 - i] = closes[i];
 			}
 		}
-		return new StooqMarket(name, MarketType.STOCK, times, columns);
+		return new ArrayMarket(name, MarketType.STOCK, times, columns);
 	}
 }

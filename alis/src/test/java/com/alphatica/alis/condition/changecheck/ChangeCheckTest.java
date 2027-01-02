@@ -3,7 +3,7 @@ package com.alphatica.alis.condition.changecheck;
 import com.alphatica.alis.condition.Condition;
 import com.alphatica.alis.data.StandardMarketData;
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqMarket;
+import com.alphatica.alis.data.market.ArrayMarket;
 import com.alphatica.alis.data.market.Delisting;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
@@ -85,12 +85,12 @@ class ChangeCheckTest {
 		Assertions.assertEquals(200.0, result.closePrice(), 0.001);
 	}
 
-	private static StooqMarket flat(String name, int from, int to, float price) {
+	private static ArrayMarket flat(String name, int from, int to, float price) {
 		int[] times = IntStream.rangeClosed(from, to).toArray();
 		float[][] columns = new float[Layer.values().length][times.length];
 		for (float[] column : columns) {
 			Arrays.fill(column, price);
 		}
-		return new StooqMarket(new MarketName(name), MarketType.STOCK, times, columns);
+		return new ArrayMarket(new MarketName(name), MarketType.STOCK, times, columns);
 	}
 }

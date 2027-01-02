@@ -6,7 +6,7 @@ import com.alphatica.alis.condition.IndicatorBelowOrEqualLevel;
 import com.alphatica.alis.condition.changecheck.ChangeCheck;
 import com.alphatica.alis.condition.changecheck.ChangeCheckExecutor;
 import com.alphatica.alis.condition.changecheck.ChangeCheckResult;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.indicators.Indicator;
@@ -15,17 +15,17 @@ import com.alphatica.alis.tools.java.TaskExecutor;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutionException;
 
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class WilliamsRCheck {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
 	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-		StooqLoader.unzipNewPL(WORK_DIR, "Downloads");
-		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
 		Time start = new Time(2007_07_08);
 		Time end = new Time(2025_01_01);
 		for (double level = 0.05; level <= 1.01; level += 0.05) {
@@ -37,7 +37,7 @@ public class WilliamsRCheck {
 					int w = window;
 					objectGreenLambdaExecutor.submit(() -> {
 						try {
-							checkWilliamsRLevelCrossedUpwards(stooqData, start, end, len, lvl, w);
+							checkWilliamsRLevelCrossedUpwards(gpwData, start, end, len, lvl, w);
 						} catch (ExecutionException | InterruptedException e) {
 							throw new RuntimeException(e);
 						}

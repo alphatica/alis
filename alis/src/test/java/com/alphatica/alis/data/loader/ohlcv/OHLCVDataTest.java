@@ -38,8 +38,8 @@ class OHLCVDataTest {
 				"ABC,D,20200102,000000,1,4,0.5,2.5,3,0",
 				"ABC,D,20200103,000000,2,5,1.5,3.5,10,0");
 		OHLCVData ohlcv = OHLCVData.load(file, 2, 4, 5, 6, 7, 8, new Time(0));
-		Path pe = write("abc_pe.txt", "header", "ABC,D,20200102,000000,0,0,0,12.5,0,0").toPath();
-		ohlcv.updateData(pe.toString(), 2, 7, (row, text) -> row.parseAndSet(text, PE));
+		File pe = write("abc_pe.csv", "time,pe", "20200102,12.5");
+		ohlcv.updateLayers(pe, PE);
 
 		Market market = ohlcv.toMarket(MarketType.STOCK);
 

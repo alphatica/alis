@@ -1,9 +1,6 @@
-package com.alphatica.alis.data.loader.stooq;
+package com.alphatica.alis.data.market;
 
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.market.MarketCursor;
-import com.alphatica.alis.data.market.MarketName;
-import com.alphatica.alis.data.market.MarketType;
 import com.alphatica.alis.data.time.Time;
 import com.alphatica.alis.data.time.TimeMarketData;
 import org.junit.jupiter.api.Test;
@@ -19,10 +16,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-class StooqMarketTest {
+class ArrayMarketTest {
 
 	private static final MarketName NAME = new MarketName("abc");
-	private final StooqMarket market = market(20200102, 20200103, 20200106, 20200107);
+	private final ArrayMarket market = market(20200102, 20200103, 20200106, 20200107);
 
 	@Test
 	void shouldFindSessionAtOrBeforeTime() {
@@ -90,7 +87,7 @@ class StooqMarketTest {
 		float[][] columns = new float[Layer.values().length][2];
 		columns[CLOSE.getIndex()] = new float[1];
 
-		assertThrows(IllegalArgumentException.class, () -> new StooqMarket(NAME, MarketType.STOCK, new int[]{1, 2}, columns));
+		assertThrows(IllegalArgumentException.class, () -> new ArrayMarket(NAME, MarketType.STOCK, new int[]{1, 2}, columns));
 	}
 
 	@Test
@@ -129,7 +126,7 @@ class StooqMarketTest {
 
 	@Test
 	void shouldGiveNothingForMarketWithoutSessions() {
-		StooqMarket empty = market();
+		ArrayMarket empty = market();
 
 		assertTrue(empty.getTimes().isEmpty());
 		assertNull(empty.getAtOrPrevious(new Time(20200102)));
@@ -137,13 +134,13 @@ class StooqMarketTest {
 		assertNull(empty.cursor().atOrPrevious(new Time(20200102)));
 	}
 
-	private static StooqMarket market(int... times) {
+	private static ArrayMarket market(int... times) {
 		float[][] columns = new float[Layer.values().length][times.length];
 		for (Layer layer : Layer.values()) {
 			for (int i = 0; i < times.length; i++) {
 				columns[layer.getIndex()][times.length - 1 - i] = layer.getIndex() * 100 + i + 1;
 			}
 		}
-		return new StooqMarket(NAME, MarketType.STOCK, times, columns);
+		return new ArrayMarket(NAME, MarketType.STOCK, times, columns);
 	}
 }

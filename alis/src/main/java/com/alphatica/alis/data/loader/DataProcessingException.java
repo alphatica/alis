@@ -4,9 +4,7 @@ public class DataProcessingException extends RuntimeException {
 	public enum Reason {
 		PROCESSING_FAILED,
 		NO_DATA,
-		DATA_NOT_FOUND,
-		LOAD_FAILED,
-		UNZIP_FAILED
+		LOAD_FAILED
 	}
 
 	private final Reason reason;

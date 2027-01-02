@@ -1,7 +1,7 @@
 package com.alphatica.alis.examples;
 
 import com.alphatica.alis.data.FloatArraySlice;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.market.MarketName;
@@ -10,6 +10,7 @@ import com.alphatica.alis.data.time.TimeMarketData;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
@@ -18,7 +19,7 @@ import static com.alphatica.alis.data.layer.Layer.HIGH;
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class NewHighsAllUpCheck {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 	private static final int HIGH_LOOKBACK = 260;
 	private static final int MIN_NEW_HIGHS = 10;
 	private static final int[] HORIZONS = {260};
@@ -26,16 +27,15 @@ public class NewHighsAllUpCheck {
 	private static final Time START = new Time(2010_01_01);
 
 	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-		StooqLoader.unzipNewPL(WORK_DIR, "Downloads");
-		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
-		check(stooqData);
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
+		check(gpwData);
 	}
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
-	private static void check(MarketData stooqData) {
-		Market wig = stooqData.getMarket(new MarketName("wig"));
+	private static void check(MarketData gpwData) {
+		Market wig = gpwData.getMarket(new MarketName("wig"));
 		List<Time> wigTimes = wig.getTimes();
-		List<Market> stocks = stooqData.listMarkets(STOCKS);
+		List<Market> stocks = gpwData.listMarkets(STOCKS);
 		Stats[] signalStats = new Stats[HORIZONS.length];
 		Stats[] secondaryStats = new Stats[HORIZONS.length];
 		Stats[] allStats = new Stats[HORIZONS.length];

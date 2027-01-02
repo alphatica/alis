@@ -10,12 +10,12 @@ import com.alphatica.alis.trading.strategy.StrategyExecutor;
 
 public class SmaMinMaxCheck {
 
-	static StrategyExecutor check(MarketData stooqData, int smaLength, int minMaxLength, Time start, Time end) throws AccountActionException {
+	static StrategyExecutor check(MarketData gpwData, int smaLength, int minMaxLength, Time start, Time end) throws AccountActionException {
 		MinMax minMax = new MinMax(minMaxLength);
 		Sma sma = new Sma(smaLength);
 		StrategyExecutor strategyExecutor = new StrategyExecutor().withTimeRange(start, end);
 		SmaWithMinMax smaWithMinMax = new SmaWithMinMax(minMax, sma);
-		Account account = strategyExecutor.execute(stooqData, smaWithMinMax);
+		Account account = strategyExecutor.execute(gpwData, smaWithMinMax);
 		System.out.printf("%.0f %d %d%n", account.getNAV(), smaLength, minMaxLength);
 		return strategyExecutor;
 	}

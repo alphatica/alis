@@ -1,7 +1,7 @@
 package com.alphatica.alis.examples.gpwe;
 
+import com.alphatica.alis.data.gpw.load.GpwLoader;
 import com.alphatica.alis.data.layer.Layer;
-import com.alphatica.alis.data.loader.stooq.StooqLoader;
 import com.alphatica.alis.data.market.Market;
 import com.alphatica.alis.data.market.MarketData;
 import com.alphatica.alis.data.time.Time;
@@ -9,22 +9,22 @@ import com.alphatica.alis.data.time.TimeMarketData;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Path;
 import java.util.concurrent.ExecutionException;
 
 import static com.alphatica.alis.data.market.MarketFilters.STOCKS;
 
 public class GpwEqualIndex {
-	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "stooq_gpw";
+	private static final String WORK_DIR = System.getProperty("user.home") + File.separator + "Alphatica" + File.separator + "gpw";
 
 	@SuppressWarnings("java:S106") // Suppress warning about 'System.out.println'
 	public static void main(String[] args) throws IOException, ExecutionException, InterruptedException {
-		StooqLoader.unzipNewPL(WORK_DIR, "Downloads");
-		MarketData stooqData = StooqLoader.loadPL(WORK_DIR);
+		MarketData gpwData = GpwLoader.load(Path.of(WORK_DIR)).data();
 		Time start = new Time(2010_01_01);
 		Time end = new Time(2025_01_01);
 		int count = 0;
 		double changes = 0;
-		for (Market market : stooqData.listMarkets(STOCKS)) {
+		for (Market market : gpwData.listMarkets(STOCKS)) {
 			TimeMarketData first = market.getAtOrNext(start);
 			TimeMarketData last = market.getAtOrPrevious(end);
 			if (first != null && last != null && last.getTime().isAfter(first.getTime())) {

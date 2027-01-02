@@ -45,8 +45,6 @@ export type PagedSource = RowSource<TextRow> & {
   error: Accessor<ErrorMessage | undefined>;
   /** (Re)load: fetches the first page and the pages in view. Old rows stay on screen until new ones arrive. */
   load: () => void;
-  /** Forgets all rows, e.g. while the data behind them is being replaced; load() fetches them again. */
-  clear: () => void;
   widest: Accessor<(TextRow | undefined)[] | undefined>;
 };
 
@@ -146,25 +144,11 @@ export function pagedSource(address: string | Accessor<string>): PagedSource {
     }
   };
 
-  const clear = () => {
-    generation++;
-    pages = new Map();
-    stale = new Map();
-    inFlight = new Set();
-    wanted = { first: 0, last: 0 };
-    highlights.clear();
-    setMeta(undefined);
-    setWidest(undefined);
-    setError(undefined);
-    setVersion((v) => v + 1);
-  };
-
   return {
     data: meta,
     widest,
     error,
     load,
-    clear,
     request,
     highlights,
     sort: {

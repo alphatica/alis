@@ -36,7 +36,7 @@ final class WebApp {
 			licenseGate.register(config.routes);
 			AppApi.register(config.routes, licenseGate);
 			new PortfolioApi(hub).register(config.routes);
-			new DataApi(jobs, hub).register(config.routes);
+			new DataApi().register(config.routes);
 			new GpwDataApi(jobs, hub, GpwDataApi.defaultDirectory()).register(config.routes);
 			new SignalsApi(jobs).register(config.routes);
 			new BacktestApi(jobs).register(config.routes);
